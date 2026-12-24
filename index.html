@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ポケカ 手持ち管理 & 60枚自動編成</title>
+  <style>
+    :root {
+      --bg: #050c16;
+      --surface: #0b192c;
+      --surface-2: #07111f;
+      --text: #e6f1ff;
+      --muted: #9fb3c8;
+      --line: rgba(148, 163, 184, 0.22);
+      --type-水: #38bdf8;
+      --type-炎: #f97316;
+      --type-草: #22c55e;
+      --type-雷: #eab308;
+      --type-超: #a855f7;
+      --type-闘: #b45309;
+      --type-悪: #64748b;
+      --type-鋼: #94a3b8;
+      --type-竜: #0d9488;
+      --type-無: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: radial-gradient(circle at 50% -10%, #102a47 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    .wrap { max-width: 520px; margin: 0 auto; }
+
+    /* ヘッダー */
+    .hero {
+      padding: 16px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #0d1e35 0%, #071220 100%);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .hero-top { display: flex; align-items: center; gap: 12px; }
+    .hero-badge {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 18px; color: #fff;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+      flex-shrink: 0;
+    }
+    .hero-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line); color: #cbd5e1;
+    }
+    .pill--ok { color: #4ade80; border-color: rgba(74, 222, 128, 0.4); }
+
+    .toolbar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+    }
+    .btn {
+      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: #0f223a; color: #f8fafc; font-weight: 700; font-size: 14px;
+      cursor: pointer; text-align: center;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn--green { background: #16a34a; border-color: transparent; }
+    .btn--blue { background: #0284c7; border-color: transparent; }
+    .btn--amber { background: #f5b400; color: #14171f; border-color: transparent; }
+    .btn--danger { background: rgba(127, 29, 29, 0.55); border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
+
+    /* タブ */
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tab {
+      padding: 12px 10px; border-radius: 14px; border: 1px solid var(--line);
+      background: #081424; color: var(--muted); font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .tab.is-active {
+      color: #fff; border-color: rgba(56, 189, 248, 0.75);
+      background: linear-gradient(180deg, #102a46 0%, #09182b 100%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+    }
+
+    /* フィルタ */
+    .panel {
+      padding: 14px; border-radius: 18px;
+      background: rgba(9, 20, 36, 0.92); border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .filters { display: grid; gap: 8px; }
+    .filters-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--line); background: #06101d; color: #f8fafc;
+      font-size: 14px; font-family: inherit;
+    }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
+
+    /* カード一覧（基準版寄せ：水〜緑系グロー＋星屑アート） */
+    .card-list { display: grid; gap: 14px; }
+    .deck-card {
+      position: relative; padding: 16px; border-radius: 22px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--type-color, #38bdf8) 18%, transparent);
+      --holo-opacity: 0.45;
+      --glow-strength: 0.18;
+    }
+    .deck-card[data-rarity="ex"],
+    .deck-card[data-rarity="RR"],
+    .deck-card[data-rarity="SR"] {
+      border-color: rgba(74, 222, 128, 0.75);
+      box-shadow:
+        0 0 0 1px rgba(56, 189, 248, 0.25),
+        0 0 22px rgba(34, 211, 238, calc(var(--glow-strength) + 0.12)),
+        inset 0 0 14px rgba(74, 222, 128, 0.14);
+    }
+    .deck-card[data-rarity="SAR"],
+    .deck-card[data-rarity="UR"] {
+      --glow-strength: 0.34;
+      --holo-opacity: 1;
+      border-color: rgba(251, 191, 36, 0.88);
+    }
+    .deck-card[data-rarity="C"]  { --holo-opacity: 0; }
+    .deck-card[data-rarity="U"]  { --holo-opacity: 0.15; }
+    .deck-card[data-rarity="R"]  { --holo-opacity: 0.35; }
+    .deck-card[data-rarity="ex"] { --holo-opacity: 0.72; }
+    .deck-card[data-rarity="SR"] { --holo-opacity: 0.85; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+      border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line); color: #e2e8f0;
+    }
+    .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--type-color, #38bdf8); }
+    .rarity-chip {
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff;
+      background: linear-gradient(90deg, #fb7185, #f59e0b, #34d399, #38bdf8, #a78bfa);
+    }
+    .card-hp { font-size: 14px; font-weight: 800; color: #fbbf24; }
+
+    .card-art {
+      position: relative; height: 118px; margin: 10px 0 12px; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      background:
+        radial-gradient(circle at 76% 45%, color-mix(in srgb, var(--type-color, #38bdf8) 45%, #fff 15%), transparent 60%),
+        linear-gradient(125deg, #0b2942 0%, #155e75 52%, #09131f 100%);
+    }
+    .card-art::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(1.6px 1.6px at 16% 32%, rgba(255, 255, 255, 0.95) 80%, transparent),
+        radial-gradient(2.2px 2.2px at 31% 66%, rgba(255, 255, 255, 0.85) 80%, transparent),
+        radial-gradient(1.2px 1.2px at 56% 24%, rgba(255, 255, 255, 0.9) 80%, transparent),
+        radial-gradient(1.8px 1.8px at 78% 58%, rgba(255, 255, 255, 0.8) 80%, transparent);
+      opacity: var(--holo-opacity);
+    }
+    .art-code {
+      position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; color: #e2f1ff;
+      background: rgba(7, 17, 31, 0.82); border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .card-name { margin: 0; font-size: 20px; font-weight: 800; }
+    .ex-tag {
+      margin-left: 2px;
+      background: linear-gradient(90deg, #ff6b9d, #c084fc, #38bdf8);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65));
+    }
+    .card-sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px;
+    }
+    .counter {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px;
+      border-radius: 12px; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line); font-weight: 800;
+    }
+    .counter button {
+      border: 0; background: transparent; color: #fff; font-size: 17px; cursor: pointer; padding: 0 4px;
+    }
+    .card-actions { display: flex; gap: 6px; }
+    .btn--sm { padding: 8px 11px; font-size: 13px; border-radius: 10px; }
+
+    /* 60枚シミュレーター */
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .deck-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .deck-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: rgba(10, 22, 38, 0.9); border: 1px solid var(--line);
+      margin-bottom: 8px; font-size: 14px;
+    }
+
+    /* モーダル */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 999; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(6px);
+    }
+    .modal-bg.is-open { display: flex; }
+    .modal-panel {
+      width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; padding: 18px;
+      border-radius: 22px; background: linear-gradient(180deg, #0b192c 0%, #07111f 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.82);
+      box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.25), 0 0 28px rgba(14, 165, 233, 0.35), inset 0 0 20px rgba(2, 132, 199, 0.18);
+    }
+    .modal-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+    .modal-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.88); color: #e2e8f0; font-size: 16px; cursor: pointer;
+    }
+    .modal-hero { display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center; margin-bottom: 16px; }
+    .star-thumb {
+      position: relative; height: 76px; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: radial-gradient(circle at 75% 40%, color-mix(in srgb, var(--type-color, #38bdf8) 45%, #fff 15%), #082f49 75%);
+    }
+    .star-thumb::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        radial-gradient(1.8px 1.8px at 18% 35%, #fff 80%, transparent),
+        radial-gradient(2.2px 2.2px at 42% 68%, rgba(255,255,255,0.9) 80%, transparent),
+        radial-gradient(1.5px 1.5px at 74% 28%, #fff 80%, transparent);
+    }
+    .modal-title { margin: 0; font-size: 22px; font-weight: 800; }
+    .modal-hp { margin-top: 4px; font-size: 16px; font-weight: 800; color: #fbbf24; }
+    .sec-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #38bdf8; }
+    .moves { display: grid; gap: 10px; margin-bottom: 12px; }
+    .move-card { padding: 12px 14px; border-radius: 14px; background: rgba(10, 22, 38, 0.92); border: 1px solid var(--line); }
+    .move-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .move-name { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+    .dots { display: inline-flex; gap: 3px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); }
+    .move-dmg { font-size: 18px; font-weight: 800; color: #fbbf24; white-space: nowrap; }
+    .move-text { margin: 0; font-size: 13px; line-height: 1.6; color: #cbd5e1; }
+    .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .stat-box { padding: 10px 8px; border-radius: 12px; text-align: center; background: rgba(10,22,38,0.92); border: 1px solid var(--line); }
+    .stat-l { font-size: 12px; color: var(--muted); }
+    .stat-v { margin-top: 4px; font-size: 15px; font-weight: 800; }
+    .modal-foot { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
+    .form-grid { display: grid; gap: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-badge">60</div>
+        <div>
+          <h1 class="hero-title">ポケカ 手持ち管理 & 60枚自動編成</h1>
+          <div class="hero-pills">
+            <span class="pill pill--ok">稼働中</span>
+            <span class="pill" id="summaryPill">所持合計: 0枚 / 0種</span>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn btn--green" id="btnNew">+ 新規カード追加</button>
+        <button type="button" class="btn btn--blue" id="btnIO">一括インポート / 書き出し</button>
+        <button type="button" class="btn btn--danger" id="btnReset">リセット（初期データ）</button>
+        <button type="button" class="btn" id="btnToggleView">リスト表示</button>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button type="button" class="tab is-active" id="tabList">手持ち一覧</button>
+      <button type="button" class="tab" id="tabSim">60枚自動編成シミュレーター</button>
+    </div>
+
+    <section id="viewList">
+      <div class="panel filters">
+        <input type="search" id="qInput" placeholder="カード名・ワザ・特性・型番で検索" />
+        <div class="filters-row">
+          <select id="catFilter">
+            <option value="">全カテゴリ</option>
+            <option value="ポケモン">ポケモン</option>
+            <option value="トレーナーズ">トレーナーズ</option>
+            <option value="エネルギー">エネルギー</option>
+          </select>
+          <select id="rarityFilter">
+            <option value="">全キラ種別</option>
+            <option value="C">C</option>
+            <option value="U">U</option>
+            <option value="R">R</option>
+            <option value="ex">ex</option>
+            <option value="SR">SR</option>
+            <option value="SAR">SAR</option>
+            <option value="UR">UR</option>
+          </select>
+        </div>
+      </div>
+      <div id="cardList" class="card-list"></div>
+    </section>
+
+    <section id="viewSim" class="panel hidden">
+      <h2 style="margin:0 0 4px;font-size:16px;">⚡ 60枚自動編成シミュレーター</h2>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">手持ちカードから黄金比率（ポケモン・トレーナーズ・エネルギー）で60枚構築</p>
+      <div class="sim-grid">
+        <div>
+          <label class="form-label" for="typeAxis">優先タイプ軸</label>
+          <select id="typeAxis">
+            <option value="auto">おまかせ（最多タイプ）</option>
+            <option value="水">水</option><option value="炎">炎</option><option value="草">草</option>
+            <option value="雷">雷</option><option value="超">超</option><option value="闘">闘</option>
+            <option value="悪">悪</option><option value="鋼">鋼</option><option value="竜">竜</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="presetSel">配分プリセット</label>
+          <select id="presetSel">
+            <option value="18,30,12">標準 (18 / 30 / 12)</option>
+            <option value="20,28,12">アグロ (20 / 28 / 12)</option>
+            <option value="16,34,10">コントロール (16 / 34 / 10)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button type="button" class="btn btn--amber" style="flex:1;" id="btnBuildDeck">60枚デッキを生成</button>
+        <button type="button" class="btn" id="btnCopyDeck">リストコピー</button>
+      </div>
+      <div id="deckSummary" class="deck-summary"></div>
+      <div id="deckRows"></div>
+    </section>
+  </div>
+
+  <!-- 詳細モーダル -->
+  <div id="detailModal" class="modal-bg" aria-hidden="true">
+    <div id="detailPanel" class="modal-panel"></div>
+  </div>
+
+  <!-- 編集/追加モーダル -->
+  <div id="editModal" class="modal-bg" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 id="editTitle" style="margin:0;font-size:18px;">カード登録 / 編集</h3>
+        <button type="button" class="icon-btn" id="editClose">✕</button>
+      </div>
+      <form id="editForm" class="form-grid">
+        <input type="hidden" id="fId" />
+        <div>
+          <label class="form-label" for="fName">カード名</label>
+          <input id="fName" required placeholder="例: フローゼルex" />
+        </div>
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="fCategory">カテゴリ</label>
+            <select id="fCategory">
+              <option value="ポケモン">ポケモン</option>
+              <option value="トレーナーズ">トレーナーズ</option>
+              <option value="エネルギー">エネルギー</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="fType">タイプ</label>
+            <select id="fType">
+              <option value="水">水</option><option value="炎">炎</option><option value="草">草</option>
+              <option value="雷">雷</option><option value="超">超</option><option value="闘">闘</option>
+              <option value="悪">悪</option><option value="鋼">鋼</option><option value="竜">竜</option><option value="無">無</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div><label class="form-label" for="fStage">進化段階</label><input id="fStage" placeholder="1進化" /></div>
+          <div><label class="form-label" for="fCode">型番</label><input id="fCode" placeholder="M7 020/078" /></div>
+        </div>
+        <div class="form-row">
+          <div><label class="form-label" for="fHp">HP</label><input id="fHp" type="number" placeholder="260" /></div>
+          <div>
+            <label class="form-label" for="fRarity">レアリティ</label>
+            <select id="fRarity">
+              <option value="ex">ex</option><option value="C">C</option><option value="U">U</option>
+              <option value="R">R</option><option value="SR">SR</option><option value="SAR">SAR</option><option value="UR">UR</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div><label class="form-label" for="fWeak">弱点</label><input id="fWeak" placeholder="雷×2" /></div>
+          <div><label class="form-label" for="fRes">抵抗力</label><input id="fRes" placeholder="なし" /></div>
+        </div>
+        <div class="form-row">
+          <div><label class="form-label" for="fRetreat">にげる</label><input id="fRetreat" type="number" value="1" /></div>
+          <div><label class="form-label" for="fCount">所持枚数</label><input id="fCount" type="number" min="0" value="1" /></div>
+        </div>
+        <div>
+          <label class="form-label" for="fMoves">ワザ・効果（複数ワザは / で区切り）</label>
+          <textarea id="fMoves" placeholder="[水無] ハッスルスクリュー [40+] 効果文 / [水無無] たきのぼり [150]"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="btn btn--green" style="flex:1;">保存</button>
+          <button type="button" class="btn btn--danger hidden" id="btnDeleteCard">削除</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- インポート/書き出しモーダル -->
+  <div id="ioModal" class="modal-bg" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 style="margin:0;font-size:18px;">一括インポート / 書き出し（JSON）</h3>
+        <button type="button" class="icon-btn" id="ioClose">✕</button>
+      </div>
+      <textarea id="ioArea"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button type="button" class="btn btn--blue" style="flex:1;" id="btnApplyIO">JSONを読み込み反映</button>
+        <button type="button" class="btn" id="btnCopyIO">コピー</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "pokeca_deck_builder_v1";
+    const TYPE_COLORS = {
+      水: "#38bdf8", 炎: "#f97316", 草: "#22c55e", 雷: "#eab308",
+      超: "#a855f7", 闘: "#b45309", 悪: "#64748b", 鋼: "#94a3b8",
+      竜: "#0d9488", 無: "#cbd5e1"
+    };
+
+    const SEED_CARDS = [
+      {
+        id: "floatzel-ex-m7",
+        name: "フローゼルex",
+        category: "ポケモン",
+        type: "水",
+        stage: "1進化",
+        code: "M7 020/078",
+        hp: 260,
+        rarity: "ex",
+        weakness: "雷×2",
+        resistance: "なし",
+        retreat: 1,
+        count: 1,
+        movesText: "[水無] ハッスルスクリュー [40+] 自分の手札から「マキシの熱血」を好きなだけ相手に見せて、その枚数×100ダメージ追加。その後、見せた「マキシの熱血」を山札にもどして切る。 / [水無無] たきのぼり [150]"
+      },
+      {
+        id: "nest-ball",
+        name: "ネストボール",
+        category: "トレーナーズ",
+        type: "無",
+        stage: "グッズ",
+        code: "SV 001",
+        hp: "",
+        rarity: "U",
+        weakness: "なし",
+        resistance: "なし",
+        retreat: 0,
+        count: 4,
+        movesText: "[] 山札からたねポケモンを1枚選び、ベンチに出す。そして山札を切る。"
+      },
+      {
+        id: "water-energy",
+        name: "基本水エネルギー",
+        category: "エネルギー",
+        type: "水",
+        stage: "基本",
+        code: "ENG",
+        hp: "",
+        rarity: "C",
+        weakness: "なし",
+        resistance: "なし",
+        retreat: 0,
+        count: 12,
+        movesText: "[] 水エネルギー1個ぶんとしてはたらく。"
+      }
+    ];
+
+    let cards = loadCards();
+    let compactList = false;
+    let lastDeckText = "";
+
+    function loadCards() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(SEED_CARDS);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : structuredClone(SEED_CARDS);
+      } catch {
+        return structuredClone(SEED_CARDS);
+      }
+    }
+
+    function saveCards() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+    }
+
+    const esc = (s = "") => String(s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const fmtName = (name = "") =>
+      esc(name).replace(/(\s*ex)$/i, '<span class="ex-tag">ex</span>');
+
+    function parseMoves(card) {
+      return String(card.movesText || "")
+        .split(/\s*\/\s*(?=\[|$)/)
+        .map((s) => s.trim()).filter(Boolean)
+        .map((part) => {
+          const costM = part.match(/^\[([^\]]+)\]\s*/);
+          const rest = part.replace(/^\[([^\]]+)\]\s*/, "");
+          const dmgM = rest.match(/^(.*?)\s*\[([^\]]+)\]\s*(.*)$/);
+          return dmgM
+            ? { cost: costM?.[1] || "", name: dmgM[1].trim(), damage: dmgM[2].trim(), text: dmgM[3].trim() }
+            : { cost: costM?.[1] || "", name: rest, damage: "", text: "" };
+        });
+    }
+
+    function energyDots(costText = "", fallback = "無") {
+      const m = [...String(costText).matchAll(/(草|炎|水|雷|超|闘|悪|鋼|竜|無)/g)];
+      const tokens = m.length ? m.map((x) => x[1]) : [fallback];
+      return `<span class="dots">${tokens.map((t) =>
+        `<span class="dot" style="background:${TYPE_COLORS[t] || "#94a3b8"}"></span>`
+      ).join("")}</span>`;
+    }
+
+    function renderSummary() {
+      const total = cards.reduce((sum, c) => sum + (Number(c.count) || 0), 0);
+      document.getElementById("summaryPill").textContent = `所持合計: ${total}枚 / ${cards.length}種`;
+    }
+
+    function renderList() {
+      renderSummary();
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const cat = document.getElementById("catFilter").value;
+      const rar = document.getElementById("rarityFilter").value;
+
+      const filtered = cards.filter((c) => {
+        if (cat && c.category !== cat) return false;
+        if (rar && c.rarity !== rar) return false;
+        if (!q) return true;
+        return [c.name, c.code, c.type, c.movesText].some((v) => String(v || "").toLowerCase().includes(q));
+      });
+
+      const root = document.getElementById("cardList");
+      if (!filtered.length) {
+        root.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);">該当するカードがありません</div>`;
+        return;
+      }
+
+      root.innerHTML = filtered.map((card) => {
+        const color = TYPE_COLORS[card.type] || "#38bdf8";
+        const isEx = /ex$/i.test(card.name || "");
+        return `
+          <article class="deck-card" data-rarity="${esc(card.rarity || "R")}" style="--type-color:${color}">
+            <div class="card-top">
+              <div class="card-tags">
+                <span class="chip"><span class="chip-dot"></span>${esc(card.type || "無")}</span>
+                <span class="chip">${esc(card.category || "ポケモン")}${card.stage ? `・${esc(card.stage)}` : ""}</span>
+                ${isEx ? `<span class="rarity-chip">ex</span>` : ""}
+              </div>
+              ${card.hp ? `<span class="card-hp">HP ${esc(card.hp)}</span>` : ""}
+            </div>
+            ${compactList ? "" : `
+              <div class="card-art">
+                ${card.code ? `<span class="art-code">${esc(card.code)}</span>` : ""}
+              </div>
+            `}
+            <h2 class="card-name">${fmtName(card.name)}</h2>
+            <div class="card-sub">${esc(card.code || "")}　にげる ${esc(card.retreat ?? 0)}　レア: ${esc(card.rarity || "-")}</div>
+            <div class="card-footer">
+              <div class="counter">
+                <button type="button" data-delta="-1" data-id="${esc(card.id)}">−</button>
+                <span>${Number(card.count) || 0}</span>
+                <button type="button" data-delta="1" data-id="${esc(card.id)}">+</button>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn--sm" data-detail="${esc(card.id)}">詳細</button>
+                <button type="button" class="btn btn--sm btn--amber" data-edit="${esc(card.id)}">編集</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      root.querySelectorAll("[data-delta]").forEach((b) => {
+        b.onclick = () => {
+          const c = cards.find((x) => x.id === b.dataset.id);
+          if (!c) return;
+          c.count = Math.max(0, (Number(c.count) || 0) + Number(b.dataset.delta));
+          saveCards();
+          renderList();
+        };
+      });
+      root.querySelectorAll("[data-detail]").forEach((b) => {
+        b.onclick = () => openDetail(b.dataset.detail);
+      });
+      root.querySelectorAll("[data-edit]").forEach((b) => {
+        b.onclick = () => openEdit(b.dataset.edit);
+      });
+    }
+
+    function openDetail(id) {
+      const card = cards.find((x) => x.id === id);
+      if (!card) return;
+      const color = TYPE_COLORS[card.type] || "#38bdf8";
+      const moves = parseMoves(card);
+      const isEx = /ex$/i.test(card.name || "");
+
+      const panel = document.getElementById("detailPanel");
+      panel.style.setProperty("--type-color", color);
+      panel.innerHTML = `
+        <div class="modal-top">
+          <div>
+            <div class="modal-meta">
+              <span class="chip"><span class="chip-dot"></span>${esc(card.type || "無")}</span>
+              ${card.stage ? `<span>${esc(card.stage)}</span>` : ""}
+              ${card.code ? `<span>${esc(card.code)}</span>` : ""}
+            </div>
+            <div style="margin-top:8px;">${isEx ? `<span class="rarity-chip">ex</span>` : `<span class="chip">${esc(card.rarity || "-")}</span>`}</div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn--sm btn--amber" id="mEdit">✎ 編集</button>
+            <button type="button" class="icon-btn" id="mClose">✕</button>
+          </div>
+        </div>
+        <div class="modal-hero">
+          <div class="star-thumb"></div>
+          <div>
+            <h3 class="modal-title">${fmtName(card.name)}</h3>
+            ${card.hp ? `<div class="modal-hp">HP ${esc(card.hp)}</div>` : ""}
+          </div>
+        </div>
+        <p class="sec-label">ワザ・特性・効果</p>
+        <div class="moves">
+          ${moves.map((m) => `
+            <div class="move-card">
+              <div class="move-head">
+                <div class="move-name">${energyDots(m.cost, card.type)}<span>${esc(m.name)}</span></div>
+                ${m.damage ? `<span class="move-dmg">${esc(m.damage)}</span>` : ""}
+              </div>
+              ${m.text ? `<p class="move-text">${esc(m.text)}</p>` : ""}
+            </div>
+          `).join("")}
+        </div>
+        <div class="stats-3">
+          <div class="stat-box"><div class="stat-l">弱点</div><div class="stat-v">${esc(card.weakness || "なし")}</div></div>
+          <div class="stat-box"><div class="stat-l">抵抗力</div><div class="stat-v">${esc(card.resistance || "なし")}</div></div>
+          <div class="stat-box"><div class="stat-l">にげる</div><div class="stat-v">${esc(card.retreat ?? 0)}</div></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn--blue" id="mSearch">公式カード検索 ↗</button>
+          <button type="button" class="btn" id="mCopy">📋 カード名をコピー</button>
+        </div>
+      `;
+
+      const bg = document.getElementById("detailModal");
+      bg.classList.add("is-open");
+      const close = () => bg.classList.remove("is-open");
+      bg.onclick = (e) => { if (e.target === bg) close(); };
+      panel.querySelector("#mClose").onclick = close;
+      panel.querySelector("#mEdit").onclick = () => { close(); openEdit(card.id); };
+      panel.querySelector("#mSearch").onclick = () =>
+        window.open(`https://www.pokemon-card.com/card-search/?keyword=${encodeURIComponent(`${card.name} ポケカ`)}`, "_blank", "noopener");
+      panel.querySelector("#mCopy").onclick = async (e) => {
+        try { await navigator.clipboard.writeText(card.name); e.currentTarget.textContent = "✓ コピー済み"; }
+        catch { e.currentTarget.textContent = "コピー失敗"; }
+      };
+    }
+
+    function openEdit(id = null) {
+      const card = id ? cards.find((x) => x.id === id) : null;
+      document.getElementById("editTitle").textContent = card ? "カード編集" : "新規カード追加";
+      document.getElementById("fId").value = card?.id || "";
+      document.getElementById("fName").value = card?.name || "";
+      document.getElementById("fCategory").value = card?.category || "ポケモン";
+      document.getElementById("fType").value = card?.type || "水";
+      document.getElementById("fStage").value = card?.stage || "1進化";
+      document.getElementById("fCode").value = card?.code || "";
+      document.getElementById("fHp").value = card?.hp || "";
+      document.getElementById("fRarity").value = card?.rarity || "ex";
+      document.getElementById("fWeak").value = card?.weakness || "なし";
+      document.getElementById("fRes").value = card?.resistance || "なし";
+      document.getElementById("fRetreat").value = card?.retreat ?? 1;
+      document.getElementById("fCount").value = card?.count ?? 1;
+      document.getElementById("fMoves").value = card?.movesText || "";
+      document.getElementById("btnDeleteCard").classList.toggle("hidden", !card);
+
+      const bg = document.getElementById("editModal");
+      bg.classList.add("is-open");
+      const close = () => bg.classList.remove("is-open");
+      bg.onclick = (e) => { if (e.target === bg) close(); };
+      document.getElementById("editClose").onclick = close;
+      document.getElementById("btnDeleteCard").onclick = () => {
+        cards = cards.filter((x) => x.id !== card.id);
+        saveCards();
+        renderList();
+        close();
+      };
+    }
+
+    document.getElementById("editForm").onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById("fId").value || `card-${Date.now()}`;
+      const next = {
+        id,
+        name: document.getElementById("fName").value.trim(),
+        category: document.getElementById("fCategory").value,
+        type: document.getElementById("fType").value,
+        stage: document.getElementById("fStage").value.trim(),
+        code: document.getElementById("fCode").value.trim(),
+        hp: document.getElementById("fHp").value.trim(),
+        rarity: document.getElementById("fRarity").value,
+        weakness: document.getElementById("fWeak").value.trim() || "なし",
+        resistance: document.getElementById("fRes").value.trim() || "なし",
+        retreat: Number(document.getElementById("fRetreat").value) || 0,
+        count: Math.max(0, Number(document.getElementById("fCount").value) || 0),
+        movesText: document.getElementById("fMoves").value.trim()
+      };
+      const idx = cards.findIndex((x) => x.id === id);
+      if (idx >= 0) cards[idx] = next; else cards.unshift(next);
+      saveCards();
+      renderList();
+      document.getElementById("editModal").classList.remove("is-open");
+    };
+
+    function buildDeck() {
+      const [pTarget, tTarget, eTarget] = document.getElementById("presetSel").value.split(",").map(Number);
+      let axis = document.getElementById("typeAxis").value;
+      if (axis === "auto") {
+        const tally = {};
+        cards.filter((c) => c.category === "ポケモン").forEach((c) => {
+          tally[c.type] = (tally[c.type] || 0) + (Number(c.count) || 0);
+        });
+        axis = Object.entries(tally).sort((a, b) => b[1] - a[1])[0]?.[0] || "水";
+      }
+
+      const picked = [];
+      const takeByCat = (cat, target, preferType = false) => {
+        let need = target;
+        const pool = cards
+          .filter((c) => c.category === cat && (Number(c.count) || 0) > 0)
+          .sort((a, b) => (preferType ? (b.type === axis) - (a.type === axis) : 0));
+        for (const c of pool) {
+          if (need <= 0) break;
+          const use = Math.min(need, Math.min(4, Number(c.count) || 0));
+          if (use > 0) {
+            picked.push({ name: c.name, category: cat, count: use });
+            need -= use;
+          }
+        }
+        return target - need;
+      };
+
+      const pGot = takeByCat("ポケモン", pTarget, true);
+      const tGot = takeByCat("トレーナーズ", tTarget, false);
+      const eGot = takeByCat("エネルギー", eTarget, true);
+      const sum = pGot + tGot + eGot;
+
+      document.getElementById("deckSummary").innerHTML = `
+        <span class="pill pill--ok">軸: ${esc(axis)}</span>
+        <span class="pill">合計: ${sum} / 60枚</span>
+        <span class="pill">ポケ ${pGot} / トレ ${tGot} / エネ ${eGot}</span>
+      `;
+      document.getElementById("deckRows").innerHTML = picked.length
+        ? picked.map((x) => `<div class="deck-row"><span>${esc(x.name)} <small style="color:var(--muted);">(${esc(x.category)})</small></span><strong>${x.count}枚</strong></div>`).join("")
+        : `<div style="color:var(--muted);font-size:13px;">手持ち枚数が足りません。一覧から枚数を増やしてください。</div>`;
+      lastDeckText = picked.map((x) => `${x.count} ${x.name}`).join("\n");
+    }
+
+    // UIイベント
+    document.getElementById("btnNew").onclick = () => openEdit(null);
+    document.getElementById("btnReset").onclick = () => {
+      if (!confirm("初期データに戻しますか？")) return;
+      cards = structuredClone(SEED_CARDS);
+      saveCards();
+      renderList();
+    };
+    document.getElementById("btnToggleView").onclick = (e) => {
+      compactList = !compactList;
+      e.currentTarget.textContent = compactList ? "カード表示" : "リスト表示";
+      renderList();
+    };
+    document.getElementById("tabList").onclick = () => {
+      document.getElementById("tabList").classList.add("is-active");
+      document.getElementById("tabSim").classList.remove("is-active");
+      document.getElementById("viewList").classList.remove("hidden");
+      document.getElementById("viewSim").classList.add("hidden");
+    };
+    document.getElementById("tabSim").onclick = () => {
+      document.getElementById("tabSim").classList.add("is-active");
+      document.getElementById("tabList").classList.remove("is-active");
+      document.getElementById("viewSim").classList.remove("hidden");
+      document.getElementById("viewList").classList.add("hidden");
+      buildDeck();
+    };
+    ["qInput", "catFilter", "rarityFilter"].forEach((id) => {
+      document.getElementById(id).oninput = renderList;
+      document.getElementById(id).onchange = renderList;
+    });
+    document.getElementById("btnBuildDeck").onclick = buildDeck;
+    document.getElementById("btnCopyDeck").onclick = async () => {
+      try { await navigator.clipboard.writeText(lastDeckText || ""); alert("デッキリストをコピーしました"); }
+      catch { alert("コピーできませんでした"); }
+    };
+
+    // IOモーダル
+    document.getElementById("btnIO").onclick = () => {
+      document.getElementById("ioArea").value = JSON.stringify(cards, null, 2);
+      const bg = document.getElementById("ioModal");
+      bg.classList.add("is-open");
+      const close = () => bg.classList.remove("is-open");
+      bg.onclick = (e) => { if (e.target === bg) close(); };
+      document.getElementById("ioClose").onclick = close;
+    };
+    document.getElementById("btnApplyIO").onclick = () => {
+      try {
+        const next = JSON.parse(document.getElementById("ioArea").value);
+        if (!Array.isArray(next)) throw new Error();
+        cards = next;
+        saveCards();
+        renderList();
+        document.getElementById("ioModal").classList.remove("is-open");
+      } catch {
+        alert("JSON形式が正しくありません");
+      }
+    };
+    document.getElementById("btnCopyIO").onclick = async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("ioArea").value); alert("JSONをコピーしました"); }
+      catch { alert("コピーできませんでした"); }
+    };
+
+    renderList();
+  </script>
+</body>
+</html>
