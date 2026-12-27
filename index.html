@@ -119,7 +119,6 @@
       --name-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     }
 
-    /* レア度6種（C / U / R / ex・RR / SR / SAR・UR） */
     .deck-card[data-rarity="C"] {
       --rar-border: rgba(148, 163, 184, 0.45);
       --rar-glow: 0 0 10px rgba(100, 116, 139, 0.16);
@@ -203,16 +202,20 @@
 
     .card-hp { font-size: 14px; font-weight: 800; color: #fbbf24; }
 
-    /* イラスト欄：タイプ色ベース ＋ 派手な虹色プリズム光条 ＋ 4点星キラ（方眼・水玉なし） */
+    /* イラスト欄：実物画像対応 ＋ タイプ色ベース ＋ プリズム光条 ＋ 4点星 */
     .card-art {
       position: relative; height: 122px; margin: 10px 0 12px; border-radius: 14px; overflow: hidden;
       border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
       background-color: color-mix(in srgb, var(--type-color, #38bdf8) var(--art-tint, 44%), #07111f);
       box-shadow: inset 0 0 26px color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
     }
-    /* 鋭い斜めホログラム・プリズムビーム */
+    .card-art img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .card-art.has-image::before { opacity: calc(var(--holo-prism) * 0.48); }
+    .card-art.has-image::after { opacity: calc(var(--holo-star) * 0.65); }
     .card-art::before {
-      content: ""; position: absolute; inset: -40%; pointer-events: none;
+      content: ""; position: absolute; inset: -40%; pointer-events: none; z-index: 1;
       background:
         repeating-linear-gradient(
           -32deg,
@@ -228,9 +231,8 @@
       opacity: var(--holo-prism);
       mix-blend-mode: screen;
     }
-    /* 大小の4点星（ダイヤ型のキラッとした輝き） */
     .card-art::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M28 14 L30.5 23.5 L40 26 L30.5 28.5 L28 38 L25.5 28.5 L16 26 L25.5 23.5 Z' opacity='0.95'/%3E%3Cpath d='M86 42 L89.5 54.5 L102 58 L89.5 61.5 L86 74 L82.5 61.5 L70 58 L82.5 54.5 Z' opacity='1'/%3E%3Cpath d='M148 12 L150 20 L158 22 L150 24 L148 32 L146 24 L138 22 L146 20 Z' opacity='0.9'/%3E%3Cpath d='M174 52 L175.8 58.2 L182 60 L175.8 61.8 L174 68 L172.2 61.8 L166 60 L172.2 58.2 Z' opacity='0.88'/%3E%3Cpath d='M54 66 L55.5 71.5 L61 73 L55.5 74.5 L54 80 L52.5 74.5 L47 73 L52.5 71.5 Z' opacity='0.85'/%3E%3Cpath d='M118 22 L119.2 26.8 L124 28 L119.2 29.2 L118 34 L116.8 29.2 L112 28 L116.8 26.8 Z' opacity='0.82'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 100% 100%;
@@ -240,12 +242,11 @@
       mix-blend-mode: screen;
     }
     .art-code {
-      position: absolute; z-index: 1; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
+      position: absolute; z-index: 3; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
       font-size: 12px; font-weight: 700; color: #f8fafc;
       background: rgba(7, 17, 31, 0.82); border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    /* カード名全体の色変更 */
     .card-name {
       margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.01em;
       display: inline-block;
@@ -303,13 +304,14 @@
       background-color: color-mix(in srgb, var(--type-color, #38bdf8) 50%, #07111f);
       box-shadow: inset 0 0 20px color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
     }
+    .star-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .star-thumb::before {
-      content: ""; position: absolute; inset: -40%;
+      content: ""; position: absolute; inset: -40%; z-index: 1;
       background: repeating-linear-gradient(-32deg, transparent 0px, transparent 10px, rgba(255,255,255,0.4) 12px, rgba(253,224,71,0.32) 15px, rgba(56,189,248,0.32) 18px, transparent 22px, transparent 36px);
       mix-blend-mode: screen;
     }
     .star-thumb::after {
-      content: ""; position: absolute; inset: 0;
+      content: ""; position: absolute; inset: 0; z-index: 2;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M32 14 L34.5 23.5 L44 26 L34.5 28.5 L32 38 L29.5 28.5 L20 26 L29.5 23.5 Z'/%3E%3Cpath d='M84 34 L86.5 43.5 L96 46 L86.5 48.5 L84 58 L81.5 48.5 L72 46 L81.5 43.5 Z'/%3E%3Cpath d='M58 52 L59.5 57.5 L65 59 L59.5 60.5 L58 66 L56.5 60.5 L51 59 L56.5 57.5 Z'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 100% 100%;
       filter: drop-shadow(0 0 5px #fff);
@@ -338,6 +340,15 @@
     .form-grid { display: grid; gap: 10px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .form-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .img-picker {
+      display: flex; flex-direction: column; gap: 8px; padding: 10px;
+      border-radius: 12px; border: 1px dashed rgba(148, 163, 184, 0.4); background: rgba(6, 16, 29, 0.85);
+    }
+    .img-preview {
+      width: 100%; height: 96px; object-fit: cover; border-radius: 10px; display: none;
+      border: 1px solid var(--line);
+    }
+    .img-preview.is-visible { display: block; }
     .hidden { display: none; }
   </style>
 </head>
@@ -437,9 +448,21 @@
       </div>
       <form id="editForm" class="form-grid">
         <input type="hidden" id="fId" />
+        <input type="hidden" id="fImageData" />
         <div>
           <label class="form-label" for="fName">カード名</label>
           <input id="fName" required placeholder="例: フローゼルex" />
+        </div>
+        <div>
+          <label class="form-label" for="fImageFile">イラスト画像（自動縮小して保存・PCはCtrl+Vも可）</label>
+          <div class="img-picker" id="imgPicker">
+            <input type="file" id="fImageFile" accept="image/*" />
+            <img id="fImagePreview" class="img-preview" alt="イラストプレビュー" />
+            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+              <span id="fImageStatus" style="font-size:12px;color:var(--muted);">未設定（タイプ色ホログラム表示）</span>
+              <button type="button" class="btn btn--sm btn--danger hidden" id="btnClearImage">画像削除</button>
+            </div>
+          </div>
         </div>
         <div class="form-row">
           <div>
@@ -530,6 +553,7 @@
         resistance: "なし",
         retreat: 1,
         count: 1,
+        imageData: "",
         movesText: "[水無] ハッスルスクリュー [40+] 自分の手札から「マキシの熱血」を好きなだけ相手に見せて、その枚数×100ダメージ追加。その後、見せた「マキシの熱血」を山札にもどして切る。 / [水無無] たきのぼり [150]"
       },
       {
@@ -545,6 +569,7 @@
         resistance: "なし",
         retreat: 0,
         count: 4,
+        imageData: "",
         movesText: "[] 山札からたねポケモンを1枚選び、ベンチに出す。そして山札を切る。"
       },
       {
@@ -560,6 +585,7 @@
         resistance: "なし",
         retreat: 0,
         count: 12,
+        imageData: "",
         movesText: "[] 水エネルギー1個ぶんとしてはたらく。"
       }
     ];
@@ -580,7 +606,13 @@
     }
 
     function saveCards() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+        return true;
+      } catch {
+        alert("保存容量の上限に達しました。画像枚数を減らすか、不要な画像を削除してください。");
+        return false;
+      }
     }
 
     const esc = (s = "") => String(s)
@@ -636,6 +668,7 @@
         const color = TYPE_COLORS[card.type] || "#38bdf8";
         const rarity = card.rarity || "R";
         const isEx = /ex$/i.test(card.name || "");
+        const hasImg = Boolean(card.imageData);
         return `
           <article class="deck-card" data-rarity="${esc(rarity)}" style="--type-color:${color}">
             <div class="card-top">
@@ -648,7 +681,8 @@
               ${card.hp ? `<span class="card-hp">HP ${esc(card.hp)}</span>` : ""}
             </div>
             ${compactList ? "" : `
-              <div class="card-art">
+              <div class="card-art ${hasImg ? "has-image" : ""}">
+                ${hasImg ? `<img src="${esc(card.imageData)}" alt="${esc(card.name)}" />` : ""}
                 ${card.code ? `<span class="art-code">${esc(card.code)}</span>` : ""}
               </div>
             `}
@@ -692,6 +726,7 @@
       const color = TYPE_COLORS[card.type] || "#38bdf8";
       const rarity = card.rarity || "R";
       const moves = parseMoves(card);
+      const hasImg = Boolean(card.imageData);
 
       const panel = document.getElementById("detailPanel");
       panel.style.setProperty("--type-color", color);
@@ -711,7 +746,7 @@
           </div>
         </div>
         <div class="modal-hero">
-          <div class="star-thumb"></div>
+          <div class="star-thumb">${hasImg ? `<img src="${esc(card.imageData)}" alt="${esc(card.name)}" />` : ""}</div>
           <div>
             <h3 class="modal-title">${esc(card.name)}</h3>
             ${card.hp ? `<div class="modal-hp">HP ${esc(card.hp)}</div>` : ""}
@@ -754,11 +789,57 @@
       };
     }
 
+    function updateImagePreview(dataUrl) {
+      const preview = document.getElementById("fImagePreview");
+      const status = document.getElementById("fImageStatus");
+      const clearBtn = document.getElementById("btnClearImage");
+      document.getElementById("fImageData").value = dataUrl || "";
+
+      if (dataUrl) {
+        preview.src = dataUrl;
+        preview.classList.add("is-visible");
+        const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+        status.textContent = `登録済み（約${kb}KB）`;
+        clearBtn.classList.remove("hidden");
+      } else {
+        preview.removeAttribute("src");
+        preview.classList.remove("is-visible");
+        status.textContent = "未設定（タイプ色ホログラム表示）";
+        clearBtn.classList.add("hidden");
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     function openEdit(id = null) {
       const card = id ? cards.find((x) => x.id === id) : null;
       document.getElementById("editTitle").textContent = card ? "カード編集" : "新規カード追加";
       document.getElementById("fId").value = card?.id || "";
       document.getElementById("fName").value = card?.name || "";
+      document.getElementById("fImageFile").value = "";
+      updateImagePreview(card?.imageData || "");
       document.getElementById("fCategory").value = card?.category || "ポケモン";
       document.getElementById("fType").value = card?.type || "水";
       document.getElementById("fStage").value = card?.stage || "1進化";
@@ -785,6 +866,34 @@
       };
     }
 
+    document.getElementById("fImageFile").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        updateImagePreview(compressed);
+      } catch {
+        alert("画像の読み込みに失敗しました");
+      }
+    };
+
+    document.getElementById("btnClearImage").onclick = () => {
+      document.getElementById("fImageFile").value = "";
+      updateImagePreview("");
+    };
+
+    document.getElementById("editModal").addEventListener("paste", async (e) => {
+      const item = [...(e.clipboardData?.items || [])].find((x) => x.type.startsWith("image/"));
+      if (!item) return;
+      e.preventDefault();
+      try {
+        const compressed = await compressImageFile(item.getAsFile());
+        updateImagePreview(compressed);
+      } catch {
+        alert("貼り付けた画像の処理に失敗しました");
+      }
+    });
+
     document.getElementById("editForm").onsubmit = (e) => {
       e.preventDefault();
       const id = document.getElementById("fId").value || `card-${Date.now()}`;
@@ -801,11 +910,12 @@
         resistance: document.getElementById("fRes").value.trim() || "なし",
         retreat: Number(document.getElementById("fRetreat").value) || 0,
         count: Math.max(0, Number(document.getElementById("fCount").value) || 0),
+        imageData: document.getElementById("fImageData").value || "",
         movesText: document.getElementById("fMoves").value.trim()
       };
       const idx = cards.findIndex((x) => x.id === id);
       if (idx >= 0) cards[idx] = next; else cards.unshift(next);
-      saveCards();
+      if (!saveCards()) return;
       renderList();
       document.getElementById("editModal").classList.remove("is-open");
     };
@@ -904,7 +1014,7 @@
         const next = JSON.parse(document.getElementById("ioArea").value);
         if (!Array.isArray(next)) throw new Error();
         cards = next;
-        saveCards();
+        if (!saveCards()) return;
         renderList();
         document.getElementById("ioModal").classList.remove("is-open");
       } catch {
