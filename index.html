@@ -19,10 +19,10 @@
       --type-草: #22c55e;
       --type-雷: #eab308;
       --type-超: #a855f7;
-      --type-闘: #b45309;
+      --type-闘: #d97706;
       --type-悪: #64748b;
       --type-鋼: #94a3b8;
-      --type-竜: #0d9488;
+      --type-竜: #14b8a6;
       --type-無: #cbd5e1;
     }
 
@@ -105,59 +105,79 @@
     }
     textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
 
-    /* カード一覧（レア度6種対応 + タイプ単色アート＋光条/スパークルキラ） */
+    /* カード一覧（レア度6種対応 + 派手タイプ色ホログラム + カード名全体カラー） */
     .card-list { display: grid; gap: 14px; }
     .deck-card {
       position: relative; padding: 16px; border-radius: 22px;
       background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
       border: 1.5px solid var(--rar-border, rgba(148, 163, 184, 0.4));
       box-shadow: var(--rar-glow, 0 0 12px rgba(15, 23, 42, 0.35));
-      --holo-beam: 0.14;
-      --holo-spark: 0.1;
+      --holo-prism: 0.25;
+      --holo-star: 0.2;
+      --art-tint: 38%;
+      --name-grad: linear-gradient(90deg, #ffffff, #e2e8f0);
+      --name-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     }
 
     /* レア度6種（C / U / R / ex・RR / SR / SAR・UR） */
     .deck-card[data-rarity="C"] {
-      --rar-border: rgba(148, 163, 184, 0.42);
-      --rar-glow: 0 0 10px rgba(100, 116, 139, 0.14);
-      --holo-beam: 0.08;
-      --holo-spark: 0;
+      --rar-border: rgba(148, 163, 184, 0.45);
+      --rar-glow: 0 0 10px rgba(100, 116, 139, 0.16);
+      --holo-prism: 0.14;
+      --holo-star: 0;
+      --art-tint: 34%;
+      --name-grad: linear-gradient(90deg, #f8fafc, #cbd5e1);
     }
     .deck-card[data-rarity="U"] {
-      --rar-border: rgba(125, 211, 252, 0.62);
-      --rar-glow: 0 0 16px rgba(56, 189, 248, 0.22);
-      --holo-beam: 0.18;
-      --holo-spark: 0.18;
+      --rar-border: rgba(125, 211, 252, 0.68);
+      --rar-glow: 0 0 18px rgba(56, 189, 248, 0.26);
+      --holo-prism: 0.32;
+      --holo-star: 0.28;
+      --art-tint: 40%;
+      --name-grad: linear-gradient(90deg, #ffffff, #bae6fd, #7dd3fc);
+      --name-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
     }
     .deck-card[data-rarity="R"] {
-      --rar-border: rgba(52, 211, 153, 0.72);
-      --rar-glow: 0 0 20px rgba(16, 185, 129, 0.26);
-      --holo-beam: 0.26;
-      --holo-spark: 0.32;
+      --rar-border: rgba(52, 211, 153, 0.82);
+      --rar-glow: 0 0 22px rgba(16, 185, 129, 0.34), inset 0 0 14px rgba(52, 211, 153, 0.12);
+      --holo-prism: 0.52;
+      --holo-star: 0.55;
+      --art-tint: 46%;
+      --name-grad: linear-gradient(90deg, #ffffff 0%, #6ee7b7 45%, #fde047 100%);
+      --name-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
     }
     .deck-card[data-rarity="ex"],
     .deck-card[data-rarity="RR"] {
-      --rar-border: rgba(34, 211, 238, 0.86);
-      --rar-glow: 0 0 0 1px rgba(74, 222, 128, 0.25), 0 0 24px rgba(34, 211, 238, 0.36), inset 0 0 14px rgba(74, 222, 128, 0.12);
-      --holo-beam: 0.38;
-      --holo-spark: 0.55;
+      --rar-border: rgba(34, 211, 238, 0.92);
+      --rar-glow: 0 0 0 1px rgba(74, 222, 128, 0.32), 0 0 28px rgba(34, 211, 238, 0.46), inset 0 0 18px rgba(74, 222, 128, 0.18);
+      --holo-prism: 0.72;
+      --holo-star: 0.82;
+      --art-tint: 52%;
+      --name-grad: linear-gradient(90deg, #ff7eb3 0%, #e879f9 38%, #38bdf8 75%, #4ade80 100%);
+      --name-shadow: 0 0 14px rgba(192, 132, 252, 0.55);
     }
     .deck-card[data-rarity="SR"] {
-      --rar-border: rgba(217, 70, 239, 0.9);
-      --rar-glow: 0 0 0 1px rgba(168, 85, 247, 0.35), 0 0 28px rgba(192, 132, 252, 0.44), inset 0 0 16px rgba(236, 72, 153, 0.14);
-      --holo-beam: 0.52;
-      --holo-spark: 0.78;
+      --rar-border: rgba(217, 70, 239, 0.95);
+      --rar-glow: 0 0 0 1px rgba(168, 85, 247, 0.42), 0 0 32px rgba(192, 132, 252, 0.52), inset 0 0 20px rgba(236, 72, 153, 0.2);
+      --holo-prism: 0.86;
+      --holo-star: 0.92;
+      --art-tint: 56%;
+      --name-grad: linear-gradient(90deg, #f472b6 0%, #c084fc 45%, #fde047 100%);
+      --name-shadow: 0 0 16px rgba(232, 121, 249, 0.62);
     }
     .deck-card[data-rarity="SAR"],
     .deck-card[data-rarity="UR"] {
-      --rar-border: rgba(251, 191, 36, 0.96);
+      --rar-border: rgba(251, 191, 36, 0.98);
       --rar-glow:
-        0 0 0 1px rgba(251, 191, 36, 0.45),
-        0 0 26px rgba(251, 191, 36, 0.42),
-        0 0 42px rgba(236, 72, 153, 0.22),
-        inset 0 0 18px rgba(250, 204, 21, 0.16);
-      --holo-beam: 0.72;
-      --holo-spark: 1;
+        0 0 0 1px rgba(251, 191, 36, 0.55),
+        0 0 30px rgba(251, 191, 36, 0.52),
+        0 0 48px rgba(236, 72, 153, 0.3),
+        inset 0 0 22px rgba(250, 204, 21, 0.22);
+      --holo-prism: 1;
+      --holo-star: 1;
+      --art-tint: 60%;
+      --name-grad: linear-gradient(90deg, #fde047 0%, #fb923c 28%, #fb7185 55%, #c084fc 80%, #38bdf8 100%);
+      --name-shadow: 0 0 18px rgba(251, 191, 36, 0.68);
     }
 
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -167,11 +187,11 @@
       border-radius: 999px; font-size: 12px; font-weight: 700;
       background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line); color: #e2e8f0;
     }
-    .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--type-color, #38bdf8); }
+    .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--type-color, #38bdf8); box-shadow: 0 0 8px var(--type-color, #38bdf8); }
     .rarity-chip {
       padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff;
       background: var(--rar-badge, linear-gradient(90deg, #475569, #64748b));
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .deck-card[data-rarity="U"] .rarity-chip { --rar-badge: linear-gradient(90deg, #0284c7, #38bdf8); }
     .deck-card[data-rarity="R"] .rarity-chip { --rar-badge: linear-gradient(90deg, #059669, #34d399); }
@@ -183,62 +203,56 @@
 
     .card-hp { font-size: 14px; font-weight: 800; color: #fbbf24; }
 
-    /* イラスト欄：タイプ単色＋斜め光条＆クロススパークル（水玉なし） */
+    /* イラスト欄：タイプ色ベース ＋ 派手な虹色プリズム光条 ＋ 4点星キラ（方眼・水玉なし） */
     .card-art {
-      position: relative; height: 118px; margin: 10px 0 12px; border-radius: 14px; overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--type-color, #38bdf8) 55%, #ffffff 15%);
-      background-color: color-mix(in srgb, var(--type-color, #38bdf8) 28%, #07111f 72%);
+      position: relative; height: 122px; margin: 10px 0 12px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
+      background-color: color-mix(in srgb, var(--type-color, #38bdf8) var(--art-tint, 44%), #07111f);
+      box-shadow: inset 0 0 26px color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
     }
+    /* 鋭い斜めホログラム・プリズムビーム */
     .card-art::before {
-      content: ""; position: absolute; inset: -30%; pointer-events: none;
+      content: ""; position: absolute; inset: -40%; pointer-events: none;
       background:
         repeating-linear-gradient(
-          -28deg,
+          -32deg,
           transparent 0px,
-          transparent 16px,
-          rgba(255, 255, 255, 0.22) 17px,
-          rgba(255, 255, 255, 0.04) 22px,
-          transparent 34px
+          transparent 12px,
+          rgba(255, 255, 255, 0.42) 14px,
+          rgba(253, 224, 71, 0.34) 17px,
+          rgba(56, 189, 248, 0.34) 20px,
+          rgba(244, 114, 182, 0.32) 23px,
+          transparent 26px,
+          transparent 44px
         );
-      opacity: var(--holo-beam);
+      opacity: var(--holo-prism);
       mix-blend-mode: screen;
     }
+    /* 大小の4点星（ダイヤ型のキラッとした輝き） */
     .card-art::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background:
-        /* クロスフラッシュ（十字のキラ） */
-        linear-gradient(to right, transparent 49.4%, rgba(255,255,255,0.85) 50%, transparent 50.6%),
-        linear-gradient(to bottom, transparent 49.4%, rgba(255,255,255,0.85) 50%, transparent 50.6%),
-        /* 斜めハイライト筋 */
-        linear-gradient(125deg, transparent 34%, rgba(255,255,255,0.28) 48%, rgba(255,255,255,0.06) 54%, transparent 68%);
-      background-size: 46px 46px, 46px 46px, 100% 100%;
-      background-position: 22% 38%, 22% 38%, 0 0;
-      -webkit-mask-image:
-        radial-gradient(circle at 24% 40%, #000 0 18px, transparent 22px),
-        radial-gradient(circle at 68% 30%, #000 0 14px, transparent 18px),
-        radial-gradient(circle at 52% 72%, #000 0 12px, transparent 16px),
-        linear-gradient(#000, #000);
-      mask-image:
-        radial-gradient(circle at 24% 40%, #000 0 18px, transparent 22px),
-        radial-gradient(circle at 68% 30%, #000 0 14px, transparent 18px),
-        radial-gradient(circle at 52% 72%, #000 0 12px, transparent 16px),
-        linear-gradient(#000, #000);
-      opacity: var(--holo-spark);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M28 14 L30.5 23.5 L40 26 L30.5 28.5 L28 38 L25.5 28.5 L16 26 L25.5 23.5 Z' opacity='0.95'/%3E%3Cpath d='M86 42 L89.5 54.5 L102 58 L89.5 61.5 L86 74 L82.5 61.5 L70 58 L82.5 54.5 Z' opacity='1'/%3E%3Cpath d='M148 12 L150 20 L158 22 L150 24 L148 32 L146 24 L138 22 L146 20 Z' opacity='0.9'/%3E%3Cpath d='M174 52 L175.8 58.2 L182 60 L175.8 61.8 L174 68 L172.2 61.8 L166 60 L172.2 58.2 Z' opacity='0.88'/%3E%3Cpath d='M54 66 L55.5 71.5 L61 73 L55.5 74.5 L54 80 L52.5 74.5 L47 73 L52.5 71.5 Z' opacity='0.85'/%3E%3Cpath d='M118 22 L119.2 26.8 L124 28 L119.2 29.2 L118 34 L116.8 29.2 L112 28 L116.8 26.8 Z' opacity='0.82'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      opacity: var(--holo-star);
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
       mix-blend-mode: screen;
     }
     .art-code {
-      position: relative; z-index: 1;
-      position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
-      font-size: 12px; font-weight: 700; color: #e2f1ff;
-      background: rgba(7, 17, 31, 0.84); border: 1px solid rgba(148, 163, 184, 0.28);
+      position: absolute; z-index: 1; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; color: #f8fafc;
+      background: rgba(7, 17, 31, 0.82); border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .card-name { margin: 0; font-size: 20px; font-weight: 800; }
-    .ex-tag {
-      margin-left: 2px;
-      background: linear-gradient(90deg, #ff6b9d, #c084fc, #38bdf8);
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65));
+    /* カード名全体の色変更 */
+    .card-name {
+      margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.01em;
+      display: inline-block;
+      background: var(--name-grad);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(var(--name-shadow));
     }
     .card-sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
     .card-footer {
@@ -285,25 +299,27 @@
     .modal-hero { display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center; margin-bottom: 16px; }
     .star-thumb {
       position: relative; height: 76px; border-radius: 14px; overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--type-color, #38bdf8) 55%, #ffffff 15%);
-      background-color: color-mix(in srgb, var(--type-color, #38bdf8) 32%, #07111f 68%);
+      border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
+      background-color: color-mix(in srgb, var(--type-color, #38bdf8) 50%, #07111f);
+      box-shadow: inset 0 0 20px color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
+    }
+    .star-thumb::before {
+      content: ""; position: absolute; inset: -40%;
+      background: repeating-linear-gradient(-32deg, transparent 0px, transparent 10px, rgba(255,255,255,0.4) 12px, rgba(253,224,71,0.32) 15px, rgba(56,189,248,0.32) 18px, transparent 22px, transparent 36px);
+      mix-blend-mode: screen;
     }
     .star-thumb::after {
       content: ""; position: absolute; inset: 0;
-      background:
-        repeating-linear-gradient(
-          -28deg,
-          transparent 0px,
-          transparent 12px,
-          rgba(255, 255, 255, 0.26) 13px,
-          transparent 24px
-        ),
-        linear-gradient(to right, transparent 49%, rgba(255,255,255,0.8) 50%, transparent 51%),
-        linear-gradient(to bottom, transparent 49%, rgba(255,255,255,0.8) 50%, transparent 51%);
-      background-size: auto, 38px 38px, 38px 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M32 14 L34.5 23.5 L44 26 L34.5 28.5 L32 38 L29.5 28.5 L20 26 L29.5 23.5 Z'/%3E%3Cpath d='M84 34 L86.5 43.5 L96 46 L86.5 48.5 L84 58 L81.5 48.5 L72 46 L81.5 43.5 Z'/%3E%3Cpath d='M58 52 L59.5 57.5 L65 59 L59.5 60.5 L58 66 L56.5 60.5 L51 59 L56.5 57.5 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      filter: drop-shadow(0 0 5px #fff);
       mix-blend-mode: screen;
     }
-    .modal-title { margin: 0; font-size: 22px; font-weight: 800; }
+    .modal-title {
+      margin: 0; font-size: 22px; font-weight: 900; display: inline-block;
+      background: linear-gradient(90deg, #ffffff 0%, color-mix(in srgb, var(--type-color, #38bdf8) 55%, #ffffff) 55%, #fde047 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
     .modal-hp { margin-top: 4px; font-size: 16px; font-weight: 800; color: #fbbf24; }
     .sec-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #38bdf8; }
     .moves { display: grid; gap: 10px; margin-bottom: 12px; }
@@ -496,8 +512,8 @@
     const STORAGE_KEY = "pokeca_deck_builder_v1";
     const TYPE_COLORS = {
       水: "#38bdf8", 炎: "#f97316", 草: "#22c55e", 雷: "#eab308",
-      超: "#a855f7", 闘: "#b45309", 悪: "#64748b", 鋼: "#94a3b8",
-      竜: "#0d9488", 無: "#cbd5e1"
+      超: "#a855f7", 闘: "#d97706", 悪: "#64748b", 鋼: "#94a3b8",
+      竜: "#14b8a6", 無: "#cbd5e1"
     };
 
     const SEED_CARDS = [
@@ -570,9 +586,6 @@
     const esc = (s = "") => String(s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-    const fmtName = (name = "") =>
-      esc(name).replace(/(\s*ex)$/i, '<span class="ex-tag">ex</span>');
-
     function parseMoves(card) {
       return String(card.movesText || "")
         .split(/\s*\/\s*(?=\[|$)/)
@@ -639,7 +652,7 @@
                 ${card.code ? `<span class="art-code">${esc(card.code)}</span>` : ""}
               </div>
             `}
-            <h2 class="card-name">${fmtName(card.name)}</h2>
+            <h2 class="card-name">${esc(card.name)}</h2>
             <div class="card-sub">${esc(card.code || "")}　にげる ${esc(card.retreat ?? 0)}　レア: ${esc(rarity)}</div>
             <div class="card-footer">
               <div class="counter">
@@ -700,7 +713,7 @@
         <div class="modal-hero">
           <div class="star-thumb"></div>
           <div>
-            <h3 class="modal-title">${fmtName(card.name)}</h3>
+            <h3 class="modal-title">${esc(card.name)}</h3>
             ${card.hp ? `<div class="modal-hp">HP ${esc(card.hp)}</div>` : ""}
           </div>
         </div>
