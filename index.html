@@ -105,36 +105,60 @@
     }
     textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
 
-    /* カード一覧（基準版寄せ：水〜緑系グロー＋星屑アート） */
+    /* カード一覧（レア度6種対応 + タイプ単色アート＋光条/スパークルキラ） */
     .card-list { display: grid; gap: 14px; }
     .deck-card {
       position: relative; padding: 16px; border-radius: 22px;
       background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
-      border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--type-color, #38bdf8) 18%, transparent);
-      --holo-opacity: 0.45;
-      --glow-strength: 0.18;
+      border: 1.5px solid var(--rar-border, rgba(148, 163, 184, 0.4));
+      box-shadow: var(--rar-glow, 0 0 12px rgba(15, 23, 42, 0.35));
+      --holo-beam: 0.14;
+      --holo-spark: 0.1;
+    }
+
+    /* レア度6種（C / U / R / ex・RR / SR / SAR・UR） */
+    .deck-card[data-rarity="C"] {
+      --rar-border: rgba(148, 163, 184, 0.42);
+      --rar-glow: 0 0 10px rgba(100, 116, 139, 0.14);
+      --holo-beam: 0.08;
+      --holo-spark: 0;
+    }
+    .deck-card[data-rarity="U"] {
+      --rar-border: rgba(125, 211, 252, 0.62);
+      --rar-glow: 0 0 16px rgba(56, 189, 248, 0.22);
+      --holo-beam: 0.18;
+      --holo-spark: 0.18;
+    }
+    .deck-card[data-rarity="R"] {
+      --rar-border: rgba(52, 211, 153, 0.72);
+      --rar-glow: 0 0 20px rgba(16, 185, 129, 0.26);
+      --holo-beam: 0.26;
+      --holo-spark: 0.32;
     }
     .deck-card[data-rarity="ex"],
-    .deck-card[data-rarity="RR"],
+    .deck-card[data-rarity="RR"] {
+      --rar-border: rgba(34, 211, 238, 0.86);
+      --rar-glow: 0 0 0 1px rgba(74, 222, 128, 0.25), 0 0 24px rgba(34, 211, 238, 0.36), inset 0 0 14px rgba(74, 222, 128, 0.12);
+      --holo-beam: 0.38;
+      --holo-spark: 0.55;
+    }
     .deck-card[data-rarity="SR"] {
-      border-color: rgba(74, 222, 128, 0.75);
-      box-shadow:
-        0 0 0 1px rgba(56, 189, 248, 0.25),
-        0 0 22px rgba(34, 211, 238, calc(var(--glow-strength) + 0.12)),
-        inset 0 0 14px rgba(74, 222, 128, 0.14);
+      --rar-border: rgba(217, 70, 239, 0.9);
+      --rar-glow: 0 0 0 1px rgba(168, 85, 247, 0.35), 0 0 28px rgba(192, 132, 252, 0.44), inset 0 0 16px rgba(236, 72, 153, 0.14);
+      --holo-beam: 0.52;
+      --holo-spark: 0.78;
     }
     .deck-card[data-rarity="SAR"],
     .deck-card[data-rarity="UR"] {
-      --glow-strength: 0.34;
-      --holo-opacity: 1;
-      border-color: rgba(251, 191, 36, 0.88);
+      --rar-border: rgba(251, 191, 36, 0.96);
+      --rar-glow:
+        0 0 0 1px rgba(251, 191, 36, 0.45),
+        0 0 26px rgba(251, 191, 36, 0.42),
+        0 0 42px rgba(236, 72, 153, 0.22),
+        inset 0 0 18px rgba(250, 204, 21, 0.16);
+      --holo-beam: 0.72;
+      --holo-spark: 1;
     }
-    .deck-card[data-rarity="C"]  { --holo-opacity: 0; }
-    .deck-card[data-rarity="U"]  { --holo-opacity: 0.15; }
-    .deck-card[data-rarity="R"]  { --holo-opacity: 0.35; }
-    .deck-card[data-rarity="ex"] { --holo-opacity: 0.72; }
-    .deck-card[data-rarity="SR"] { --holo-opacity: 0.85; }
 
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .card-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -146,30 +170,67 @@
     .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--type-color, #38bdf8); }
     .rarity-chip {
       padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff;
-      background: linear-gradient(90deg, #fb7185, #f59e0b, #34d399, #38bdf8, #a78bfa);
+      background: var(--rar-badge, linear-gradient(90deg, #475569, #64748b));
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
+    .deck-card[data-rarity="U"] .rarity-chip { --rar-badge: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .deck-card[data-rarity="R"] .rarity-chip { --rar-badge: linear-gradient(90deg, #059669, #34d399); }
+    .deck-card[data-rarity="ex"] .rarity-chip,
+    .deck-card[data-rarity="RR"] .rarity-chip { --rar-badge: linear-gradient(90deg, #0891b2, #22d3ee, #4ade80); }
+    .deck-card[data-rarity="SR"] .rarity-chip { --rar-badge: linear-gradient(90deg, #9333ea, #e879f9); }
+    .deck-card[data-rarity="SAR"] .rarity-chip,
+    .deck-card[data-rarity="UR"] .rarity-chip { --rar-badge: linear-gradient(90deg, #f59e0b, #fb7185, #a855f7, #38bdf8); }
+
     .card-hp { font-size: 14px; font-weight: 800; color: #fbbf24; }
 
+    /* イラスト欄：タイプ単色＋斜め光条＆クロススパークル（水玉なし） */
     .card-art {
       position: relative; height: 118px; margin: 10px 0 12px; border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(125, 211, 252, 0.3);
+      border: 1px solid color-mix(in srgb, var(--type-color, #38bdf8) 55%, #ffffff 15%);
+      background-color: color-mix(in srgb, var(--type-color, #38bdf8) 28%, #07111f 72%);
+    }
+    .card-art::before {
+      content: ""; position: absolute; inset: -30%; pointer-events: none;
       background:
-        radial-gradient(circle at 76% 45%, color-mix(in srgb, var(--type-color, #38bdf8) 45%, #fff 15%), transparent 60%),
-        linear-gradient(125deg, #0b2942 0%, #155e75 52%, #09131f 100%);
+        repeating-linear-gradient(
+          -28deg,
+          transparent 0px,
+          transparent 16px,
+          rgba(255, 255, 255, 0.22) 17px,
+          rgba(255, 255, 255, 0.04) 22px,
+          transparent 34px
+        );
+      opacity: var(--holo-beam);
+      mix-blend-mode: screen;
     }
     .card-art::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        radial-gradient(1.6px 1.6px at 16% 32%, rgba(255, 255, 255, 0.95) 80%, transparent),
-        radial-gradient(2.2px 2.2px at 31% 66%, rgba(255, 255, 255, 0.85) 80%, transparent),
-        radial-gradient(1.2px 1.2px at 56% 24%, rgba(255, 255, 255, 0.9) 80%, transparent),
-        radial-gradient(1.8px 1.8px at 78% 58%, rgba(255, 255, 255, 0.8) 80%, transparent);
-      opacity: var(--holo-opacity);
+      background:
+        /* クロスフラッシュ（十字のキラ） */
+        linear-gradient(to right, transparent 49.4%, rgba(255,255,255,0.85) 50%, transparent 50.6%),
+        linear-gradient(to bottom, transparent 49.4%, rgba(255,255,255,0.85) 50%, transparent 50.6%),
+        /* 斜めハイライト筋 */
+        linear-gradient(125deg, transparent 34%, rgba(255,255,255,0.28) 48%, rgba(255,255,255,0.06) 54%, transparent 68%);
+      background-size: 46px 46px, 46px 46px, 100% 100%;
+      background-position: 22% 38%, 22% 38%, 0 0;
+      -webkit-mask-image:
+        radial-gradient(circle at 24% 40%, #000 0 18px, transparent 22px),
+        radial-gradient(circle at 68% 30%, #000 0 14px, transparent 18px),
+        radial-gradient(circle at 52% 72%, #000 0 12px, transparent 16px),
+        linear-gradient(#000, #000);
+      mask-image:
+        radial-gradient(circle at 24% 40%, #000 0 18px, transparent 22px),
+        radial-gradient(circle at 68% 30%, #000 0 14px, transparent 18px),
+        radial-gradient(circle at 52% 72%, #000 0 12px, transparent 16px),
+        linear-gradient(#000, #000);
+      opacity: var(--holo-spark);
+      mix-blend-mode: screen;
     }
     .art-code {
+      position: relative; z-index: 1;
       position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
       font-size: 12px; font-weight: 700; color: #e2f1ff;
-      background: rgba(7, 17, 31, 0.82); border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(7, 17, 31, 0.84); border: 1px solid rgba(148, 163, 184, 0.28);
     }
 
     .card-name { margin: 0; font-size: 20px; font-weight: 800; }
@@ -224,15 +285,23 @@
     .modal-hero { display: grid; grid-template-columns: 116px 1fr; gap: 14px; align-items: center; margin-bottom: 16px; }
     .star-thumb {
       position: relative; height: 76px; border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      background: radial-gradient(circle at 75% 40%, color-mix(in srgb, var(--type-color, #38bdf8) 45%, #fff 15%), #082f49 75%);
+      border: 1px solid color-mix(in srgb, var(--type-color, #38bdf8) 55%, #ffffff 15%);
+      background-color: color-mix(in srgb, var(--type-color, #38bdf8) 32%, #07111f 68%);
     }
     .star-thumb::after {
       content: ""; position: absolute; inset: 0;
-      background-image:
-        radial-gradient(1.8px 1.8px at 18% 35%, #fff 80%, transparent),
-        radial-gradient(2.2px 2.2px at 42% 68%, rgba(255,255,255,0.9) 80%, transparent),
-        radial-gradient(1.5px 1.5px at 74% 28%, #fff 80%, transparent);
+      background:
+        repeating-linear-gradient(
+          -28deg,
+          transparent 0px,
+          transparent 12px,
+          rgba(255, 255, 255, 0.26) 13px,
+          transparent 24px
+        ),
+        linear-gradient(to right, transparent 49%, rgba(255,255,255,0.8) 50%, transparent 51%),
+        linear-gradient(to bottom, transparent 49%, rgba(255,255,255,0.8) 50%, transparent 51%);
+      background-size: auto, 38px 38px, 38px 38px;
+      mix-blend-mode: screen;
     }
     .modal-title { margin: 0; font-size: 22px; font-weight: 800; }
     .modal-hp { margin-top: 4px; font-size: 16px; font-weight: 800; color: #fbbf24; }
@@ -552,14 +621,16 @@
 
       root.innerHTML = filtered.map((card) => {
         const color = TYPE_COLORS[card.type] || "#38bdf8";
+        const rarity = card.rarity || "R";
         const isEx = /ex$/i.test(card.name || "");
         return `
-          <article class="deck-card" data-rarity="${esc(card.rarity || "R")}" style="--type-color:${color}">
+          <article class="deck-card" data-rarity="${esc(rarity)}" style="--type-color:${color}">
             <div class="card-top">
               <div class="card-tags">
                 <span class="chip"><span class="chip-dot"></span>${esc(card.type || "無")}</span>
                 <span class="chip">${esc(card.category || "ポケモン")}${card.stage ? `・${esc(card.stage)}` : ""}</span>
-                ${isEx ? `<span class="rarity-chip">ex</span>` : ""}
+                <span class="rarity-chip">${esc(rarity)}</span>
+                ${isEx && rarity !== "ex" ? `<span class="chip">ex</span>` : ""}
               </div>
               ${card.hp ? `<span class="card-hp">HP ${esc(card.hp)}</span>` : ""}
             </div>
@@ -569,7 +640,7 @@
               </div>
             `}
             <h2 class="card-name">${fmtName(card.name)}</h2>
-            <div class="card-sub">${esc(card.code || "")}　にげる ${esc(card.retreat ?? 0)}　レア: ${esc(card.rarity || "-")}</div>
+            <div class="card-sub">${esc(card.code || "")}　にげる ${esc(card.retreat ?? 0)}　レア: ${esc(rarity)}</div>
             <div class="card-footer">
               <div class="counter">
                 <button type="button" data-delta="-1" data-id="${esc(card.id)}">−</button>
@@ -606,8 +677,8 @@
       const card = cards.find((x) => x.id === id);
       if (!card) return;
       const color = TYPE_COLORS[card.type] || "#38bdf8";
+      const rarity = card.rarity || "R";
       const moves = parseMoves(card);
-      const isEx = /ex$/i.test(card.name || "");
 
       const panel = document.getElementById("detailPanel");
       panel.style.setProperty("--type-color", color);
@@ -619,7 +690,7 @@
               ${card.stage ? `<span>${esc(card.stage)}</span>` : ""}
               ${card.code ? `<span>${esc(card.code)}</span>` : ""}
             </div>
-            <div style="margin-top:8px;">${isEx ? `<span class="rarity-chip">ex</span>` : `<span class="chip">${esc(card.rarity || "-")}</span>`}</div>
+            <div style="margin-top:8px;"><span class="chip">${esc(rarity)}</span></div>
           </div>
           <div class="modal-actions">
             <button type="button" class="btn btn--sm btn--amber" id="mEdit">✎ 編集</button>
