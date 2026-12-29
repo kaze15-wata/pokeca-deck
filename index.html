@@ -39,7 +39,6 @@
 
     .wrap { max-width: 780px; margin: 0 auto; }
 
-    /* ヘッダー */
     .hero {
       padding: 14px;
       border-radius: 18px;
@@ -81,7 +80,6 @@
     .btn--amber { background: #f5b400; color: #14171f; border-color: transparent; }
     .btn--danger { background: rgba(127, 29, 29, 0.55); border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
 
-    /* タブ */
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .tab {
       padding: 11px 10px; border-radius: 13px; border: 1px solid var(--line);
@@ -93,7 +91,6 @@
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
     }
 
-    /* フィルタ */
     .panel {
       padding: 12px; border-radius: 16px;
       background: rgba(9, 20, 36, 0.92); border: 1px solid var(--line);
@@ -108,7 +105,6 @@
     }
     textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
 
-    /* カード一覧：横3列グリッド */
     .card-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -134,40 +130,21 @@
       --name-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     }
 
-    .deck-card[data-rarity="C"] {
-      --rar-border: rgba(148, 163, 184, 0.45);
-      --rar-glow: 0 0 8px rgba(100, 116, 139, 0.16);
-      --art-tint: 32%;
-      --name-grad: linear-gradient(90deg, #f8fafc, #cbd5e1);
-    }
-    .deck-card[data-rarity="U"] {
-      --rar-border: rgba(125, 211, 252, 0.62);
-      --rar-glow: 0 0 10px rgba(56, 189, 248, 0.18);
-      --art-tint: 36%;
-      --name-grad: linear-gradient(90deg, #ffffff, #bae6fd);
-    }
-    .deck-card[data-rarity="R"] {
-      --rar-border: rgba(52, 211, 153, 0.72);
-      --rar-glow: 0 0 12px rgba(16, 185, 129, 0.22);
-      --art-tint: 40%;
-      --name-grad: linear-gradient(90deg, #ffffff, #6ee7b7);
-    }
+    .deck-card[data-rarity="C"] { --rar-border: rgba(148, 163, 184, 0.45); --rar-glow: 0 0 8px rgba(100, 116, 139, 0.16); --art-tint: 32%; --name-grad: linear-gradient(90deg, #f8fafc, #cbd5e1); }
+    .deck-card[data-rarity="U"] { --rar-border: rgba(125, 211, 252, 0.62); --rar-glow: 0 0 10px rgba(56, 189, 248, 0.18); --art-tint: 36%; --name-grad: linear-gradient(90deg, #ffffff, #bae6fd); }
+    .deck-card[data-rarity="R"] { --rar-border: rgba(52, 211, 153, 0.72); --rar-glow: 0 0 12px rgba(16, 185, 129, 0.22); --art-tint: 40%; --name-grad: linear-gradient(90deg, #ffffff, #6ee7b7); }
     .deck-card[data-rarity="ex"],
     .deck-card[data-rarity="RR"] {
       --rar-border: rgba(34, 211, 238, 0.92);
       --rar-glow: 0 0 0 1px rgba(74, 222, 128, 0.28), 0 0 18px rgba(34, 211, 238, 0.42);
-      --holo-prism: 0.62;
-      --holo-star: 0.65;
-      --art-tint: 50%;
+      --holo-prism: 0.62; --holo-star: 0.65; --art-tint: 50%;
       --name-grad: linear-gradient(90deg, #ff7eb3 0%, #e879f9 38%, #38bdf8 75%, #4ade80 100%);
       --name-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
     }
     .deck-card[data-rarity="SR"] {
       --rar-border: rgba(217, 70, 239, 0.95);
       --rar-glow: 0 0 0 1px rgba(168, 85, 247, 0.38), 0 0 22px rgba(192, 132, 252, 0.48);
-      --holo-prism: 0.78;
-      --holo-star: 0.8;
-      --art-tint: 54%;
+      --holo-prism: 0.78; --holo-star: 0.8; --art-tint: 54%;
       --name-grad: linear-gradient(90deg, #f472b6 0%, #c084fc 45%, #fde047 100%);
       --name-shadow: 0 0 12px rgba(232, 121, 249, 0.58);
     }
@@ -175,9 +152,7 @@
     .deck-card[data-rarity="UR"] {
       --rar-border: rgba(251, 191, 36, 0.98);
       --rar-glow: 0 0 0 1px rgba(251, 191, 36, 0.5), 0 0 24px rgba(251, 191, 36, 0.48), 0 0 34px rgba(236, 72, 153, 0.25);
-      --holo-prism: 0.92;
-      --holo-star: 0.92;
-      --art-tint: 58%;
+      --holo-prism: 0.92; --holo-star: 0.92; --art-tint: 58%;
       --name-grad: linear-gradient(90deg, #fde047 0%, #fb923c 28%, #fb7185 55%, #c084fc 80%, #38bdf8 100%);
       --name-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
     }
@@ -207,44 +182,23 @@
 
     .card-hp { font-size: 10px; font-weight: 800; color: #fbbf24; white-space: nowrap; }
 
-    /* イラスト欄：3列向けにコンパクト化 + ex以上のみキラキラ */
     .card-art {
       position: relative; height: 74px; margin: 6px 0 7px; border-radius: 10px; overflow: hidden;
       border: 1.2px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
       background-color: color-mix(in srgb, var(--type-color, #38bdf8) var(--art-tint, 40%), #07111f);
       box-shadow: inset 0 0 16px color-mix(in srgb, var(--type-color, #38bdf8) 45%, transparent);
     }
-    .card-art img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-art::before {
       content: ""; position: absolute; inset: -40%; pointer-events: none; z-index: 1;
-      background:
-        repeating-linear-gradient(
-          -32deg,
-          transparent 0px,
-          transparent 11px,
-          rgba(255, 255, 255, 0.34) 13px,
-          rgba(253, 224, 71, 0.26) 16px,
-          rgba(56, 189, 248, 0.26) 19px,
-          transparent 23px,
-          transparent 40px
-        );
-      opacity: var(--holo-prism);
-      mix-blend-mode: screen;
+      background: repeating-linear-gradient(-32deg, transparent 0px, transparent 11px, rgba(255, 255, 255, 0.34) 13px, rgba(253, 224, 71, 0.26) 16px, rgba(56, 189, 248, 0.26) 19px, transparent 23px, transparent 40px);
+      opacity: var(--holo-prism); mix-blend-mode: screen;
     }
     .card-art::after,
     .star-thumb::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M28 24 L29 27.5 L32.5 28.5 L29 29.5 L28 33 L27 29.5 L23.5 28.5 L27 27.5 Z' opacity='0.85'/%3E%3Cpath d='M86 46 L87.2 50.5 L91.7 51.7 L87.2 52.9 L86 57.4 L84.8 52.9 L80.3 51.7 L84.8 50.5 Z' opacity='0.92'/%3E%3Cpath d='M146 30 L147 33.5 L150.5 34.5 L147 35.5 L146 39 L145 35.5 L141.5 34.5 L145 33.5 Z' opacity='0.82'/%3E%3Cpath d='M198 64 L199 67.5 L202.5 68.5 L199 69.5 L198 73 L197 69.5 L193.5 68.5 L197 67.5 Z' opacity='0.88'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 140px 70px;
-      background-repeat: repeat;
-      opacity: var(--holo-star, 0);
-      mix-blend-mode: screen;
+      background-size: 140px 70px; background-repeat: repeat; opacity: var(--holo-star, 0); mix-blend-mode: screen;
     }
     .card-art.has-image::before { opacity: calc(var(--holo-prism) * 0.42); }
     .card-art.has-image::after { opacity: calc(var(--holo-star) * 0.52); }
@@ -254,16 +208,12 @@
     .deck-card[data-rarity="U"] .card-art::before,
     .deck-card[data-rarity="U"] .card-art::after,
     .deck-card[data-rarity="R"] .card-art::before,
-    .deck-card[data-rarity="R"] .card-art::after {
-      content: none;
-    }
+    .deck-card[data-rarity="R"] .card-art::after { content: none; }
 
     .card-name {
       margin: 0; font-size: 12.5px; font-weight: 900; line-height: 1.25;
       display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      background: var(--name-grad);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
+      background: var(--name-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(var(--name-shadow));
     }
     .card-sub {
@@ -277,12 +227,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 3px 5px;
       border-radius: 8px; background: rgba(15, 23, 42, 0.92); border: 1px solid var(--line); font-weight: 800; font-size: 11px;
     }
-    .counter button {
-      border: 0; background: transparent; color: #fff; font-size: 13px; cursor: pointer; padding: 0 2px; line-height: 1;
-    }
+    .counter button { border: 0; background: transparent; color: #fff; font-size: 13px; cursor: pointer; padding: 0 2px; line-height: 1; }
     .btn--sm { padding: 5px 7px; font-size: 10.5px; border-radius: 8px; }
 
-    /* 60枚シミュレーター */
     .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .deck-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .deck-row {
@@ -291,7 +238,6 @@
       margin-bottom: 8px; font-size: 14px;
     }
 
-    /* モーダル */
     .modal-bg {
       position: fixed; inset: 0; z-index: 999; display: none; align-items: center; justify-content: center;
       padding: 16px; background: rgba(2, 6, 14, 0.8); backdrop-filter: blur(6px);
@@ -327,13 +273,10 @@
     .star-thumb::before {
       content: ""; position: absolute; inset: -40%; z-index: 1; pointer-events: none;
       background: repeating-linear-gradient(-32deg, transparent 0px, transparent 11px, rgba(255,255,255,0.32) 13px, rgba(253,224,71,0.24) 16px, rgba(56,189,248,0.24) 19px, transparent 23px, transparent 38px);
-      opacity: var(--holo-star);
-      mix-blend-mode: screen;
+      opacity: var(--holo-star); mix-blend-mode: screen;
     }
     .modal-panel:not([data-rarity="ex"]):not([data-rarity="RR"]):not([data-rarity="SR"]):not([data-rarity="SAR"]):not([data-rarity="UR"]) .star-thumb::before,
-    .modal-panel:not([data-rarity="ex"]):not([data-rarity="RR"]):not([data-rarity="SR"]):not([data-rarity="SAR"]):not([data-rarity="UR"]) .star-thumb::after {
-      content: none;
-    }
+    .modal-panel:not([data-rarity="ex"]):not([data-rarity="RR"]):not([data-rarity="SR"]):not([data-rarity="SAR"]):not([data-rarity="UR"]) .star-thumb::after { content: none; }
     .modal-title {
       margin: 0; font-size: 22px; font-weight: 900; display: inline-block;
       background: linear-gradient(90deg, #ffffff 0%, color-mix(in srgb, var(--type-color, #38bdf8) 55%, #ffffff) 55%, #fde047 100%);
@@ -361,10 +304,7 @@
       display: flex; flex-direction: column; gap: 8px; padding: 10px;
       border-radius: 12px; border: 1px dashed rgba(148, 163, 184, 0.4); background: rgba(6, 16, 29, 0.85);
     }
-    .img-preview {
-      width: 100%; height: 96px; object-fit: cover; border-radius: 10px; display: none;
-      border: 1px solid var(--line);
-    }
+    .img-preview { width: 100%; height: 96px; object-fit: cover; border-radius: 10px; display: none; border: 1px solid var(--line); }
     .img-preview.is-visible { display: block; }
     .hidden { display: none; }
   </style>
@@ -451,12 +391,10 @@
     </section>
   </div>
 
-  <!-- 詳細モーダル -->
   <div id="detailModal" class="modal-bg" aria-hidden="true">
     <div id="detailPanel" class="modal-panel"></div>
   </div>
 
-  <!-- 編集/追加モーダル -->
   <div id="editModal" class="modal-bg" aria-hidden="true">
     <div class="modal-panel">
       <div class="modal-top">
@@ -471,12 +409,16 @@
           <input id="fName" required placeholder="例: フローゼルex" />
         </div>
         <div>
-          <label class="form-label" for="fImageFile">イラスト画像（自動縮小して保存・PCはCtrl+Vも可）</label>
+          <label class="form-label" for="fImageUrl">イラスト画像パス（方法B・推奨）</label>
+          <input id="fImageUrl" placeholder="例: images/espeon-ex.jpg" />
+        </div>
+        <div>
+          <label class="form-label" for="fImageFile">ローカル埋め込み画像（方法A・容量注意）</label>
           <div class="img-picker" id="imgPicker">
             <input type="file" id="fImageFile" accept="image/*" />
             <img id="fImagePreview" class="img-preview" alt="イラストプレビュー" />
             <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
-              <span id="fImageStatus" style="font-size:12px;color:var(--muted);">未設定（タイプ色ホログラム表示）</span>
+              <span id="fImageStatus" style="font-size:12px;color:var(--muted);">未設定（URL優先・タイプ色ホログラム表示）</span>
               <button type="button" class="btn btn--sm btn--danger hidden" id="btnClearImage">画像削除</button>
             </div>
           </div>
@@ -533,7 +475,6 @@
     </div>
   </div>
 
-  <!-- インポート/書き出しモーダル -->
   <div id="ioModal" class="modal-bg" aria-hidden="true">
     <div class="modal-panel">
       <div class="modal-top">
@@ -562,51 +503,21 @@
 
     const SEED_CARDS = [
       {
-        id: "floatzel-ex-m7",
-        name: "フローゼルex",
-        category: "ポケモン",
-        type: "水",
-        stage: "1進化",
-        code: "M7 020/078",
-        hp: 260,
-        rarity: "ex",
-        weakness: "雷×2",
-        resistance: "なし",
-        retreat: 1,
-        count: 1,
-        imageData: "",
+        id: "floatzel-ex-m7", name: "フローゼルex", category: "ポケモン", type: "水",
+        stage: "1進化", code: "M7 020/078", hp: 260, rarity: "ex", weakness: "雷×2",
+        resistance: "なし", retreat: 1, count: 1, imageUrl: "", imageData: "",
         movesText: "[水無] ハッスルスクリュー [40+] 自分の手札から「マキシの熱血」を好きなだけ相手に見せて、その枚数×100ダメージ追加。その後、見せた「マキシの熱血」を山札にもどして切る。 / [水無無] たきのぼり [150]"
       },
       {
-        id: "nest-ball",
-        name: "ネストボール",
-        category: "トレーナーズ",
-        type: "無",
-        stage: "グッズ",
-        code: "SV 001",
-        hp: "",
-        rarity: "U",
-        weakness: "なし",
-        resistance: "なし",
-        retreat: 0,
-        count: 4,
-        imageData: "",
+        id: "nest-ball", name: "ネストボール", category: "トレーナーズ", type: "無",
+        stage: "グッズ", code: "SV 001", hp: "", rarity: "U", weakness: "なし",
+        resistance: "なし", retreat: 0, count: 4, imageUrl: "", imageData: "",
         movesText: "[] 山札からたねポケモンを1枚選び、ベンチに出す。そして山札を切る。"
       },
       {
-        id: "water-energy",
-        name: "基本水エネルギー",
-        category: "エネルギー",
-        type: "水",
-        stage: "基本",
-        code: "ENG",
-        hp: "",
-        rarity: "C",
-        weakness: "なし",
-        resistance: "なし",
-        retreat: 0,
-        count: 12,
-        imageData: "",
+        id: "water-energy", name: "基本水エネルギー", category: "エネルギー", type: "水",
+        stage: "基本", code: "ENG", hp: "", rarity: "C", weakness: "なし",
+        resistance: "なし", retreat: 0, count: 12, imageUrl: "", imageData: "",
         movesText: "[] 水エネルギー1個ぶんとしてはたらく。"
       }
     ];
@@ -631,13 +542,15 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
         return true;
       } catch {
-        alert("保存容量の上限に達しました。画像枚数を減らすか、不要な画像を削除してください。");
+        alert("保存容量の上限に達しました。「画像削除」で埋め込み画像を減らすか、images/ のパス（imageUrl）へ切り替えてください。");
         return false;
       }
     }
 
     const esc = (s = "") => String(s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const getCardImageSrc = (card) => (card?.imageUrl || "").trim() || (card?.imageData || "").trim();
 
     function parseMoves(card) {
       return String(card.movesText || "")
@@ -663,7 +576,9 @@
 
     function renderSummary() {
       const total = cards.reduce((sum, c) => sum + (Number(c.count) || 0), 0);
-      document.getElementById("summaryPill").textContent = `所持合計: ${total}枚 / ${cards.length}種`;
+      const localBytes = cards.reduce((sum, c) => sum + (c.imageData ? c.imageData.length : 0), 0);
+      const localKb = Math.round((localBytes * 3) / 4 / 1024);
+      document.getElementById("summaryPill").textContent = `所持合計: ${total}枚 / ${cards.length}種 / 埋込約${localKb}KB`;
     }
 
     function renderList() {
@@ -689,7 +604,8 @@
       root.innerHTML = filtered.map((card) => {
         const color = TYPE_COLORS[card.type] || "#38bdf8";
         const rarity = card.rarity || "R";
-        const hasImg = Boolean(card.imageData);
+        const imgSrc = getCardImageSrc(card);
+        const hasImg = Boolean(imgSrc);
         return `
           <article class="deck-card" data-rarity="${esc(rarity)}" style="--type-color:${color}">
             <div class="card-click" data-detail="${esc(card.id)}">
@@ -702,7 +618,7 @@
               </div>
               ${compactList ? "" : `
                 <div class="card-art ${hasImg ? "has-image" : ""}">
-                  ${hasImg ? `<img src="${esc(card.imageData)}" alt="${esc(card.name)}" />` : ""}
+                  ${hasImg ? `<img src="${esc(imgSrc)}" alt="${esc(card.name)}" loading="lazy" />` : ""}
                 </div>
               `}
               <h2 class="card-name">${esc(card.name)}</h2>
@@ -743,7 +659,7 @@
       const color = TYPE_COLORS[card.type] || "#38bdf8";
       const rarity = card.rarity || "R";
       const moves = parseMoves(card);
-      const hasImg = Boolean(card.imageData);
+      const imgSrc = getCardImageSrc(card);
 
       const panel = document.getElementById("detailPanel");
       panel.dataset.rarity = rarity;
@@ -764,7 +680,7 @@
           </div>
         </div>
         <div class="modal-hero">
-          <div class="star-thumb">${hasImg ? `<img src="${esc(card.imageData)}" alt="${esc(card.name)}" />` : ""}</div>
+          <div class="star-thumb">${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(card.name)}" />` : ""}</div>
           <div>
             <h3 class="modal-title">${esc(card.name)}</h3>
             ${card.hp ? `<div class="modal-hp">HP ${esc(card.hp)}</div>` : ""}
@@ -817,17 +733,17 @@
         preview.src = dataUrl;
         preview.classList.add("is-visible");
         const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
-        status.textContent = `登録済み（約${kb}KB）`;
+        status.textContent = `埋込あり（約${kb}KB）`;
         clearBtn.classList.remove("hidden");
       } else {
         preview.removeAttribute("src");
         preview.classList.remove("is-visible");
-        status.textContent = "未設定（タイプ色ホログラム表示）";
+        status.textContent = "未設定（URL優先・タイプ色ホログラム表示）";
         clearBtn.classList.add("hidden");
       }
     }
 
-    function compressImageFile(file, maxWidth = 640, quality = 0.72) {
+    function compressImageFile(file, maxWidth = 480, quality = 0.65) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -837,8 +753,7 @@
             const w = Math.max(1, Math.round(img.width * scale));
             const h = Math.max(1, Math.round(img.height * scale));
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
@@ -856,6 +771,7 @@
       document.getElementById("editTitle").textContent = card ? "カード編集" : "新規カード追加";
       document.getElementById("fId").value = card?.id || "";
       document.getElementById("fName").value = card?.name || "";
+      document.getElementById("fImageUrl").value = card?.imageUrl || "";
       document.getElementById("fImageFile").value = "";
       updateImagePreview(card?.imageData || "");
       document.getElementById("fCategory").value = card?.category || "ポケモン";
@@ -928,6 +844,7 @@
         resistance: document.getElementById("fRes").value.trim() || "なし",
         retreat: Number(document.getElementById("fRetreat").value) || 0,
         count: Math.max(0, Number(document.getElementById("fCount").value) || 0),
+        imageUrl: document.getElementById("fImageUrl").value.trim(),
         imageData: document.getElementById("fImageData").value || "",
         movesText: document.getElementById("fMoves").value.trim()
       };
@@ -982,7 +899,6 @@
       lastDeckText = picked.map((x) => `${x.count} ${x.name}`).join("\n");
     }
 
-    // UIイベント
     document.getElementById("btnNew").onclick = () => openEdit(null);
     document.getElementById("btnReset").onclick = () => {
       if (!confirm("初期データに戻しますか？")) return;
@@ -1018,7 +934,6 @@
       catch { alert("コピーできませんでした"); }
     };
 
-    // IOモーダル（追加・更新マージ / 全上書き）
     function normalizeIncomingCards(rawText) {
       const parsed = JSON.parse(rawText);
       if (Array.isArray(parsed)) return parsed;
@@ -1037,6 +952,7 @@
           ...item,
           id: item.id || (idx >= 0 ? next[idx].id : `card-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`),
           count: Math.max(0, Number(item.count ?? (idx >= 0 ? next[idx].count : 1)) || 0),
+          imageUrl: item.imageUrl || (idx >= 0 ? next[idx].imageUrl || "" : ""),
           imageData: item.imageData || (idx >= 0 ? next[idx].imageData || "" : "")
         };
         if (idx >= 0) next[idx] = merged;
