@@ -105,16 +105,16 @@
     }
     textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
 
-    /* カード一覧（レア度6種対応 + 派手タイプ色ホログラム + カード名全体カラー） */
+    /* カード一覧（R以下はキラなし / ex以上のみホログラム＆小ぶりな星） */
     .card-list { display: grid; gap: 14px; }
     .deck-card {
       position: relative; padding: 16px; border-radius: 22px;
       background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
       border: 1.5px solid var(--rar-border, rgba(148, 163, 184, 0.4));
       box-shadow: var(--rar-glow, 0 0 12px rgba(15, 23, 42, 0.35));
-      --holo-prism: 0.25;
-      --holo-star: 0.2;
-      --art-tint: 38%;
+      --holo-prism: 0;
+      --holo-star: 0;
+      --art-tint: 34%;
       --name-grad: linear-gradient(90deg, #ffffff, #e2e8f0);
       --name-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     }
@@ -122,45 +122,37 @@
     .deck-card[data-rarity="C"] {
       --rar-border: rgba(148, 163, 184, 0.45);
       --rar-glow: 0 0 10px rgba(100, 116, 139, 0.16);
-      --holo-prism: 0.14;
-      --holo-star: 0;
-      --art-tint: 34%;
+      --art-tint: 32%;
       --name-grad: linear-gradient(90deg, #f8fafc, #cbd5e1);
     }
     .deck-card[data-rarity="U"] {
-      --rar-border: rgba(125, 211, 252, 0.68);
-      --rar-glow: 0 0 18px rgba(56, 189, 248, 0.26);
-      --holo-prism: 0.32;
-      --holo-star: 0.28;
-      --art-tint: 40%;
-      --name-grad: linear-gradient(90deg, #ffffff, #bae6fd, #7dd3fc);
-      --name-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+      --rar-border: rgba(125, 211, 252, 0.62);
+      --rar-glow: 0 0 14px rgba(56, 189, 248, 0.18);
+      --art-tint: 36%;
+      --name-grad: linear-gradient(90deg, #ffffff, #bae6fd);
     }
     .deck-card[data-rarity="R"] {
-      --rar-border: rgba(52, 211, 153, 0.82);
-      --rar-glow: 0 0 22px rgba(16, 185, 129, 0.34), inset 0 0 14px rgba(52, 211, 153, 0.12);
-      --holo-prism: 0.52;
-      --holo-star: 0.55;
-      --art-tint: 46%;
-      --name-grad: linear-gradient(90deg, #ffffff 0%, #6ee7b7 45%, #fde047 100%);
-      --name-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+      --rar-border: rgba(52, 211, 153, 0.72);
+      --rar-glow: 0 0 16px rgba(16, 185, 129, 0.22);
+      --art-tint: 40%;
+      --name-grad: linear-gradient(90deg, #ffffff, #6ee7b7);
     }
     .deck-card[data-rarity="ex"],
     .deck-card[data-rarity="RR"] {
       --rar-border: rgba(34, 211, 238, 0.92);
       --rar-glow: 0 0 0 1px rgba(74, 222, 128, 0.32), 0 0 28px rgba(34, 211, 238, 0.46), inset 0 0 18px rgba(74, 222, 128, 0.18);
-      --holo-prism: 0.72;
-      --holo-star: 0.82;
-      --art-tint: 52%;
+      --holo-prism: 0.62;
+      --holo-star: 0.65;
+      --art-tint: 50%;
       --name-grad: linear-gradient(90deg, #ff7eb3 0%, #e879f9 38%, #38bdf8 75%, #4ade80 100%);
       --name-shadow: 0 0 14px rgba(192, 132, 252, 0.55);
     }
     .deck-card[data-rarity="SR"] {
       --rar-border: rgba(217, 70, 239, 0.95);
       --rar-glow: 0 0 0 1px rgba(168, 85, 247, 0.42), 0 0 32px rgba(192, 132, 252, 0.52), inset 0 0 20px rgba(236, 72, 153, 0.2);
-      --holo-prism: 0.86;
-      --holo-star: 0.92;
-      --art-tint: 56%;
+      --holo-prism: 0.78;
+      --holo-star: 0.8;
+      --art-tint: 54%;
       --name-grad: linear-gradient(90deg, #f472b6 0%, #c084fc 45%, #fde047 100%);
       --name-shadow: 0 0 16px rgba(232, 121, 249, 0.62);
     }
@@ -172,9 +164,9 @@
         0 0 30px rgba(251, 191, 36, 0.52),
         0 0 48px rgba(236, 72, 153, 0.3),
         inset 0 0 22px rgba(250, 204, 21, 0.22);
-      --holo-prism: 1;
-      --holo-star: 1;
-      --art-tint: 60%;
+      --holo-prism: 0.92;
+      --holo-star: 0.92;
+      --art-tint: 58%;
       --name-grad: linear-gradient(90deg, #fde047 0%, #fb923c 28%, #fb7185 55%, #c084fc 80%, #38bdf8 100%);
       --name-shadow: 0 0 18px rgba(251, 191, 36, 0.68);
     }
@@ -202,45 +194,59 @@
 
     .card-hp { font-size: 14px; font-weight: 800; color: #fbbf24; }
 
-    /* イラスト欄：実物画像対応 ＋ タイプ色ベース ＋ プリズム光条 ＋ 4点星 */
+    /* イラスト欄：ex以上のみキラキラ（小ぶりな星） */
     .card-art {
       position: relative; height: 122px; margin: 10px 0 12px; border-radius: 14px; overflow: hidden;
       border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
-      background-color: color-mix(in srgb, var(--type-color, #38bdf8) var(--art-tint, 44%), #07111f);
-      box-shadow: inset 0 0 26px color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
+      background-color: color-mix(in srgb, var(--type-color, #38bdf8) var(--art-tint, 40%), #07111f);
+      box-shadow: inset 0 0 22px color-mix(in srgb, var(--type-color, #38bdf8) 48%, transparent);
     }
     .card-art img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
     }
-    .card-art.has-image::before { opacity: calc(var(--holo-prism) * 0.48); }
-    .card-art.has-image::after { opacity: calc(var(--holo-star) * 0.65); }
     .card-art::before {
       content: ""; position: absolute; inset: -40%; pointer-events: none; z-index: 1;
       background:
         repeating-linear-gradient(
           -32deg,
           transparent 0px,
-          transparent 12px,
-          rgba(255, 255, 255, 0.42) 14px,
-          rgba(253, 224, 71, 0.34) 17px,
-          rgba(56, 189, 248, 0.34) 20px,
-          rgba(244, 114, 182, 0.32) 23px,
-          transparent 26px,
-          transparent 44px
+          transparent 13px,
+          rgba(255, 255, 255, 0.34) 15px,
+          rgba(253, 224, 71, 0.26) 18px,
+          rgba(56, 189, 248, 0.26) 21px,
+          rgba(244, 114, 182, 0.24) 24px,
+          transparent 27px,
+          transparent 48px
         );
       opacity: var(--holo-prism);
       mix-blend-mode: screen;
     }
-    .card-art::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M28 14 L30.5 23.5 L40 26 L30.5 28.5 L28 38 L25.5 28.5 L16 26 L25.5 23.5 Z' opacity='0.95'/%3E%3Cpath d='M86 42 L89.5 54.5 L102 58 L89.5 61.5 L86 74 L82.5 61.5 L70 58 L82.5 54.5 Z' opacity='1'/%3E%3Cpath d='M148 12 L150 20 L158 22 L150 24 L148 32 L146 24 L138 22 L146 20 Z' opacity='0.9'/%3E%3Cpath d='M174 52 L175.8 58.2 L182 60 L175.8 61.8 L174 68 L172.2 61.8 L166 60 L172.2 58.2 Z' opacity='0.88'/%3E%3Cpath d='M54 66 L55.5 71.5 L61 73 L55.5 74.5 L54 80 L52.5 74.5 L47 73 L52.5 71.5 Z' opacity='0.85'/%3E%3Cpath d='M118 22 L119.2 26.8 L124 28 L119.2 29.2 L118 34 L116.8 29.2 L112 28 L116.8 26.8 Z' opacity='0.82'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      opacity: var(--holo-star);
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
+    .card-art::after,
+    .star-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M28 24 L29 27.5 L32.5 28.5 L29 29.5 L28 33 L27 29.5 L23.5 28.5 L27 27.5 Z' opacity='0.85'/%3E%3Cpath d='M86 46 L87.2 50.5 L91.7 51.7 L87.2 52.9 L86 57.4 L84.8 52.9 L80.3 51.7 L84.8 50.5 Z' opacity='0.92'/%3E%3Cpath d='M146 30 L147 33.5 L150.5 34.5 L147 35.5 L146 39 L145 35.5 L141.5 34.5 L145 33.5 Z' opacity='0.82'/%3E%3Cpath d='M198 64 L199 67.5 L202.5 68.5 L199 69.5 L198 73 L197 69.5 L193.5 68.5 L197 67.5 Z' opacity='0.88'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 80px;
+      background-repeat: repeat;
+      opacity: var(--holo-star, 0);
       mix-blend-mode: screen;
     }
+    .card-art.has-image::before { opacity: calc(var(--holo-prism) * 0.42); }
+    .card-art.has-image::after { opacity: calc(var(--holo-star) * 0.52); }
+
+    /* R以下は擬似要素自体を消す */
+    .deck-card[data-rarity="C"] .card-art::before,
+    .deck-card[data-rarity="C"] .card-art::after,
+    .deck-card[data-rarity="U"] .card-art::before,
+    .deck-card[data-rarity="U"] .card-art::after,
+    .deck-card[data-rarity="R"] .card-art::before,
+    .deck-card[data-rarity="R"] .card-art::after {
+      content: none;
+    }
+
     .art-code {
       position: absolute; z-index: 3; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
       font-size: 12px; font-weight: 700; color: #f8fafc;
@@ -301,21 +307,25 @@
     .star-thumb {
       position: relative; height: 76px; border-radius: 14px; overflow: hidden;
       border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
-      background-color: color-mix(in srgb, var(--type-color, #38bdf8) 50%, #07111f);
-      box-shadow: inset 0 0 20px color-mix(in srgb, var(--type-color, #38bdf8) 55%, transparent);
+      background-color: color-mix(in srgb, var(--type-color, #38bdf8) 45%, #07111f);
+      box-shadow: inset 0 0 18px color-mix(in srgb, var(--type-color, #38bdf8) 48%, transparent);
+      --holo-star: 0;
     }
+    .modal-panel[data-rarity="ex"] .star-thumb,
+    .modal-panel[data-rarity="RR"] .star-thumb { --holo-star: 0.55; }
+    .modal-panel[data-rarity="SR"] .star-thumb { --holo-star: 0.72; }
+    .modal-panel[data-rarity="SAR"] .star-thumb,
+    .modal-panel[data-rarity="UR"] .star-thumb { --holo-star: 0.88; }
     .star-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .star-thumb::before {
-      content: ""; position: absolute; inset: -40%; z-index: 1;
-      background: repeating-linear-gradient(-32deg, transparent 0px, transparent 10px, rgba(255,255,255,0.4) 12px, rgba(253,224,71,0.32) 15px, rgba(56,189,248,0.32) 18px, transparent 22px, transparent 36px);
+      content: ""; position: absolute; inset: -40%; z-index: 1; pointer-events: none;
+      background: repeating-linear-gradient(-32deg, transparent 0px, transparent 11px, rgba(255,255,255,0.32) 13px, rgba(253,224,71,0.24) 16px, rgba(56,189,248,0.24) 19px, transparent 23px, transparent 38px);
+      opacity: var(--holo-star);
       mix-blend-mode: screen;
     }
-    .star-thumb::after {
-      content: ""; position: absolute; inset: 0; z-index: 2;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M32 14 L34.5 23.5 L44 26 L34.5 28.5 L32 38 L29.5 28.5 L20 26 L29.5 23.5 Z'/%3E%3Cpath d='M84 34 L86.5 43.5 L96 46 L86.5 48.5 L84 58 L81.5 48.5 L72 46 L81.5 43.5 Z'/%3E%3Cpath d='M58 52 L59.5 57.5 L65 59 L59.5 60.5 L58 66 L56.5 60.5 L51 59 L56.5 57.5 Z'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 100% 100%;
-      filter: drop-shadow(0 0 5px #fff);
-      mix-blend-mode: screen;
+    .modal-panel:not([data-rarity="ex"]):not([data-rarity="RR"]):not([data-rarity="SR"]):not([data-rarity="SAR"]):not([data-rarity="UR"]) .star-thumb::before,
+    .modal-panel:not([data-rarity="ex"]):not([data-rarity="RR"]):not([data-rarity="SR"]):not([data-rarity="SAR"]):not([data-rarity="UR"]) .star-thumb::after {
+      content: none;
     }
     .modal-title {
       margin: 0; font-size: 22px; font-weight: 900; display: inline-block;
@@ -733,6 +743,7 @@
       const hasImg = Boolean(card.imageData);
 
       const panel = document.getElementById("detailPanel");
+      panel.dataset.rarity = rarity;
       panel.style.setProperty("--type-color", color);
       panel.innerHTML = `
         <div class="modal-top">
