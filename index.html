@@ -30,46 +30,49 @@
 
     body {
       margin: 0;
-      padding: calc(16px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 10px calc(40px + env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
       background: radial-gradient(circle at 50% -10%, #102a47 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100dvh;
     }
 
-    .wrap { max-width: 520px; margin: 0 auto; }
+    .wrap { max-width: 780px; margin: 0 auto; }
 
     /* ヘッダー */
     .hero {
-      padding: 16px;
-      border-radius: 20px;
+      padding: 14px;
+      border-radius: 18px;
       background: linear-gradient(180deg, #0d1e35 0%, #071220 100%);
       border: 1px solid var(--line);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hero-top { display: flex; align-items: center; gap: 12px; }
     .hero-badge {
-      width: 48px; height: 48px; border-radius: 14px;
+      width: 44px; height: 44px; border-radius: 13px;
       display: grid; place-items: center;
-      font-weight: 900; font-size: 18px; color: #fff;
+      font-weight: 900; font-size: 17px; color: #fff;
       background: linear-gradient(135deg, #f97316, #ec4899);
       box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
       flex-shrink: 0;
     }
-    .hero-title { margin: 0; font-size: 18px; font-weight: 800; }
-    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .hero-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .pill {
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
       background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line); color: #cbd5e1;
     }
     .pill--ok { color: #4ade80; border-color: rgba(74, 222, 128, 0.4); }
 
     .toolbar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px;
+    }
+    @media (min-width: 600px) {
+      .toolbar { grid-template-columns: repeat(4, 1fr); }
     }
     .btn {
-      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line);
-      background: #0f223a; color: #f8fafc; font-weight: 700; font-size: 14px;
+      padding: 10px 10px; border-radius: 12px; border: 1px solid var(--line);
+      background: #0f223a; color: #f8fafc; font-weight: 700; font-size: 13px;
       cursor: pointer; text-align: center;
     }
     .btn:active { transform: scale(0.99); }
@@ -79,10 +82,10 @@
     .btn--danger { background: rgba(127, 29, 29, 0.55); border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
 
     /* タブ */
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .tab {
-      padding: 12px 10px; border-radius: 14px; border: 1px solid var(--line);
-      background: #081424; color: var(--muted); font-weight: 800; font-size: 14px; cursor: pointer;
+      padding: 11px 10px; border-radius: 13px; border: 1px solid var(--line);
+      background: #081424; color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer;
     }
     .tab.is-active {
       color: #fff; border-color: rgba(56, 189, 248, 0.75);
@@ -92,26 +95,38 @@
 
     /* フィルタ */
     .panel {
-      padding: 14px; border-radius: 18px;
+      padding: 12px; border-radius: 16px;
       background: rgba(9, 20, 36, 0.92); border: 1px solid var(--line);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .filters { display: grid; gap: 8px; }
     .filters-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
+      width: 100%; padding: 9px 11px; border-radius: 11px;
       border: 1px solid var(--line); background: #06101d; color: #f8fafc;
-      font-size: 14px; font-family: inherit;
+      font-size: 13px; font-family: inherit;
     }
     textarea { min-height: 140px; resize: vertical; line-height: 1.5; }
 
-    /* カード一覧（R以下はキラなし / ex以上のみホログラム＆小ぶりな星） */
-    .card-list { display: grid; gap: 14px; }
+    /* カード一覧：横3列グリッド */
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .card-list.is-compact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 640px) {
+      .card-list { gap: 12px; }
+    }
+
     .deck-card {
-      position: relative; padding: 16px; border-radius: 22px;
+      position: relative; padding: 9px; border-radius: 15px;
+      display: flex; flex-direction: column; min-width: 0;
       background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
       border: 1.5px solid var(--rar-border, rgba(148, 163, 184, 0.4));
-      box-shadow: var(--rar-glow, 0 0 12px rgba(15, 23, 42, 0.35));
+      box-shadow: var(--rar-glow, 0 0 10px rgba(15, 23, 42, 0.35));
       --holo-prism: 0;
       --holo-star: 0;
       --art-tint: 34%;
@@ -121,68 +136,66 @@
 
     .deck-card[data-rarity="C"] {
       --rar-border: rgba(148, 163, 184, 0.45);
-      --rar-glow: 0 0 10px rgba(100, 116, 139, 0.16);
+      --rar-glow: 0 0 8px rgba(100, 116, 139, 0.16);
       --art-tint: 32%;
       --name-grad: linear-gradient(90deg, #f8fafc, #cbd5e1);
     }
     .deck-card[data-rarity="U"] {
       --rar-border: rgba(125, 211, 252, 0.62);
-      --rar-glow: 0 0 14px rgba(56, 189, 248, 0.18);
+      --rar-glow: 0 0 10px rgba(56, 189, 248, 0.18);
       --art-tint: 36%;
       --name-grad: linear-gradient(90deg, #ffffff, #bae6fd);
     }
     .deck-card[data-rarity="R"] {
       --rar-border: rgba(52, 211, 153, 0.72);
-      --rar-glow: 0 0 16px rgba(16, 185, 129, 0.22);
+      --rar-glow: 0 0 12px rgba(16, 185, 129, 0.22);
       --art-tint: 40%;
       --name-grad: linear-gradient(90deg, #ffffff, #6ee7b7);
     }
     .deck-card[data-rarity="ex"],
     .deck-card[data-rarity="RR"] {
       --rar-border: rgba(34, 211, 238, 0.92);
-      --rar-glow: 0 0 0 1px rgba(74, 222, 128, 0.32), 0 0 28px rgba(34, 211, 238, 0.46), inset 0 0 18px rgba(74, 222, 128, 0.18);
+      --rar-glow: 0 0 0 1px rgba(74, 222, 128, 0.28), 0 0 18px rgba(34, 211, 238, 0.42);
       --holo-prism: 0.62;
       --holo-star: 0.65;
       --art-tint: 50%;
       --name-grad: linear-gradient(90deg, #ff7eb3 0%, #e879f9 38%, #38bdf8 75%, #4ade80 100%);
-      --name-shadow: 0 0 14px rgba(192, 132, 252, 0.55);
+      --name-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
     }
     .deck-card[data-rarity="SR"] {
       --rar-border: rgba(217, 70, 239, 0.95);
-      --rar-glow: 0 0 0 1px rgba(168, 85, 247, 0.42), 0 0 32px rgba(192, 132, 252, 0.52), inset 0 0 20px rgba(236, 72, 153, 0.2);
+      --rar-glow: 0 0 0 1px rgba(168, 85, 247, 0.38), 0 0 22px rgba(192, 132, 252, 0.48);
       --holo-prism: 0.78;
       --holo-star: 0.8;
       --art-tint: 54%;
       --name-grad: linear-gradient(90deg, #f472b6 0%, #c084fc 45%, #fde047 100%);
-      --name-shadow: 0 0 16px rgba(232, 121, 249, 0.62);
+      --name-shadow: 0 0 12px rgba(232, 121, 249, 0.58);
     }
     .deck-card[data-rarity="SAR"],
     .deck-card[data-rarity="UR"] {
       --rar-border: rgba(251, 191, 36, 0.98);
-      --rar-glow:
-        0 0 0 1px rgba(251, 191, 36, 0.55),
-        0 0 30px rgba(251, 191, 36, 0.52),
-        0 0 48px rgba(236, 72, 153, 0.3),
-        inset 0 0 22px rgba(250, 204, 21, 0.22);
+      --rar-glow: 0 0 0 1px rgba(251, 191, 36, 0.5), 0 0 24px rgba(251, 191, 36, 0.48), 0 0 34px rgba(236, 72, 153, 0.25);
       --holo-prism: 0.92;
       --holo-star: 0.92;
       --art-tint: 58%;
       --name-grad: linear-gradient(90deg, #fde047 0%, #fb923c 28%, #fb7185 55%, #c084fc 80%, #38bdf8 100%);
-      --name-shadow: 0 0 18px rgba(251, 191, 36, 0.68);
+      --name-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
     }
 
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .card-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-click { cursor: pointer; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .card-tags { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; min-width: 0; }
     .chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
-      border-radius: 999px; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 5px;
+      border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.2;
       background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line); color: #e2e8f0;
+      white-space: nowrap;
     }
-    .chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--type-color, #38bdf8); box-shadow: 0 0 8px var(--type-color, #38bdf8); }
+    .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--type-color, #38bdf8); box-shadow: 0 0 6px var(--type-color, #38bdf8); }
     .rarity-chip {
-      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff;
+      padding: 2px 5px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #fff; line-height: 1.2;
       background: var(--rar-badge, linear-gradient(90deg, #475569, #64748b));
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25); white-space: nowrap;
     }
     .deck-card[data-rarity="U"] .rarity-chip { --rar-badge: linear-gradient(90deg, #0284c7, #38bdf8); }
     .deck-card[data-rarity="R"] .rarity-chip { --rar-badge: linear-gradient(90deg, #059669, #34d399); }
@@ -192,14 +205,14 @@
     .deck-card[data-rarity="SAR"] .rarity-chip,
     .deck-card[data-rarity="UR"] .rarity-chip { --rar-badge: linear-gradient(90deg, #f59e0b, #fb7185, #a855f7, #38bdf8); }
 
-    .card-hp { font-size: 14px; font-weight: 800; color: #fbbf24; }
+    .card-hp { font-size: 10px; font-weight: 800; color: #fbbf24; white-space: nowrap; }
 
-    /* イラスト欄：ex以上のみキラキラ（小ぶりな星） */
+    /* イラスト欄：3列向けにコンパクト化 + ex以上のみキラキラ */
     .card-art {
-      position: relative; height: 122px; margin: 10px 0 12px; border-radius: 14px; overflow: hidden;
-      border: 1.5px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
+      position: relative; height: 74px; margin: 6px 0 7px; border-radius: 10px; overflow: hidden;
+      border: 1.2px solid color-mix(in srgb, var(--type-color, #38bdf8) 78%, #ffffff 22%);
       background-color: color-mix(in srgb, var(--type-color, #38bdf8) var(--art-tint, 40%), #07111f);
-      box-shadow: inset 0 0 22px color-mix(in srgb, var(--type-color, #38bdf8) 48%, transparent);
+      box-shadow: inset 0 0 16px color-mix(in srgb, var(--type-color, #38bdf8) 45%, transparent);
     }
     .card-art img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
@@ -210,13 +223,12 @@
         repeating-linear-gradient(
           -32deg,
           transparent 0px,
-          transparent 13px,
-          rgba(255, 255, 255, 0.34) 15px,
-          rgba(253, 224, 71, 0.26) 18px,
-          rgba(56, 189, 248, 0.26) 21px,
-          rgba(244, 114, 182, 0.24) 24px,
-          transparent 27px,
-          transparent 48px
+          transparent 11px,
+          rgba(255, 255, 255, 0.34) 13px,
+          rgba(253, 224, 71, 0.26) 16px,
+          rgba(56, 189, 248, 0.26) 19px,
+          transparent 23px,
+          transparent 40px
         );
       opacity: var(--holo-prism);
       mix-blend-mode: screen;
@@ -229,7 +241,7 @@
       pointer-events: none;
       z-index: 2;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M28 24 L29 27.5 L32.5 28.5 L29 29.5 L28 33 L27 29.5 L23.5 28.5 L27 27.5 Z' opacity='0.85'/%3E%3Cpath d='M86 46 L87.2 50.5 L91.7 51.7 L87.2 52.9 L86 57.4 L84.8 52.9 L80.3 51.7 L84.8 50.5 Z' opacity='0.92'/%3E%3Cpath d='M146 30 L147 33.5 L150.5 34.5 L147 35.5 L146 39 L145 35.5 L141.5 34.5 L145 33.5 Z' opacity='0.82'/%3E%3Cpath d='M198 64 L199 67.5 L202.5 68.5 L199 69.5 L198 73 L197 69.5 L193.5 68.5 L197 67.5 Z' opacity='0.88'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 160px 80px;
+      background-size: 140px 70px;
       background-repeat: repeat;
       opacity: var(--holo-star, 0);
       mix-blend-mode: screen;
@@ -237,7 +249,6 @@
     .card-art.has-image::before { opacity: calc(var(--holo-prism) * 0.42); }
     .card-art.has-image::after { opacity: calc(var(--holo-star) * 0.52); }
 
-    /* R以下は擬似要素自体を消す */
     .deck-card[data-rarity="C"] .card-art::before,
     .deck-card[data-rarity="C"] .card-art::after,
     .deck-card[data-rarity="U"] .card-art::before,
@@ -248,32 +259,34 @@
     }
 
     .art-code {
-      position: absolute; z-index: 3; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px;
-      font-size: 12px; font-weight: 700; color: #f8fafc;
-      background: rgba(7, 17, 31, 0.82); border: 1px solid rgba(255, 255, 255, 0.25);
+      position: absolute; z-index: 3; right: 5px; bottom: 5px; padding: 2px 5px; border-radius: 6px;
+      font-size: 9px; font-weight: 700; color: #f8fafc; max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      background: rgba(7, 17, 31, 0.84); border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .card-name {
-      margin: 0; font-size: 21px; font-weight: 900; letter-spacing: 0.01em;
-      display: inline-block;
+      margin: 0; font-size: 12.5px; font-weight: 900; line-height: 1.25;
+      display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       background: var(--name-grad);
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(var(--name-shadow));
     }
-    .card-sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .card-sub {
+      margin-top: 2px; font-size: 9.5px; color: var(--muted);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
     .card-footer {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px;
+      display: grid; grid-template-columns: 1fr auto; gap: 4px; align-items: center; margin-top: auto; padding-top: 7px;
     }
     .counter {
-      display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px;
-      border-radius: 12px; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--line); font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 3px 5px;
+      border-radius: 8px; background: rgba(15, 23, 42, 0.92); border: 1px solid var(--line); font-weight: 800; font-size: 11px;
     }
     .counter button {
-      border: 0; background: transparent; color: #fff; font-size: 17px; cursor: pointer; padding: 0 4px;
+      border: 0; background: transparent; color: #fff; font-size: 13px; cursor: pointer; padding: 0 2px; line-height: 1;
     }
-    .card-actions { display: flex; gap: 6px; }
-    .btn--sm { padding: 8px 11px; font-size: 13px; border-radius: 10px; }
+    .btn--sm { padding: 5px 7px; font-size: 10.5px; border-radius: 8px; }
 
     /* 60枚シミュレーター */
     .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
@@ -379,7 +392,7 @@
         <button type="button" class="btn btn--green" id="btnNew">+ 新規カード追加</button>
         <button type="button" class="btn btn--blue" id="btnIO">一括インポート / 書き出し</button>
         <button type="button" class="btn btn--danger" id="btnReset">リセット（初期データ）</button>
-        <button type="button" class="btn" id="btnToggleView">リスト表示</button>
+        <button type="button" class="btn" id="btnToggleView">画像なし表示</button>
       </div>
     </section>
 
@@ -673,45 +686,42 @@
       });
 
       const root = document.getElementById("cardList");
+      root.classList.toggle("is-compact", compactList);
       if (!filtered.length) {
-        root.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);">該当するカードがありません</div>`;
+        root.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">該当するカードがありません</div>`;
         return;
       }
 
       root.innerHTML = filtered.map((card) => {
         const color = TYPE_COLORS[card.type] || "#38bdf8";
         const rarity = card.rarity || "R";
-        const isEx = /ex$/i.test(card.name || "");
         const hasImg = Boolean(card.imageData);
         return `
           <article class="deck-card" data-rarity="${esc(rarity)}" style="--type-color:${color}">
-            <div class="card-top">
-              <div class="card-tags">
-                <span class="chip"><span class="chip-dot"></span>${esc(card.type || "無")}</span>
-                <span class="chip">${esc(card.category || "ポケモン")}${card.stage ? `・${esc(card.stage)}` : ""}</span>
-                <span class="rarity-chip">${esc(rarity)}</span>
-                ${isEx && rarity !== "ex" ? `<span class="chip">ex</span>` : ""}
+            <div class="card-click" data-detail="${esc(card.id)}">
+              <div class="card-top">
+                <div class="card-tags">
+                  <span class="chip"><span class="chip-dot"></span>${esc(card.type || "無")}</span>
+                  <span class="rarity-chip">${esc(rarity)}</span>
+                </div>
+                ${card.hp ? `<span class="card-hp">HP${esc(card.hp)}</span>` : ""}
               </div>
-              ${card.hp ? `<span class="card-hp">HP ${esc(card.hp)}</span>` : ""}
+              ${compactList ? "" : `
+                <div class="card-art ${hasImg ? "has-image" : ""}">
+                  ${hasImg ? `<img src="${esc(card.imageData)}" alt="${esc(card.name)}" />` : ""}
+                  ${card.code ? `<span class="art-code">${esc(card.code)}</span>` : ""}
+                </div>
+              `}
+              <h2 class="card-name">${esc(card.name)}</h2>
+              <div class="card-sub">${esc(card.category || "ポケモン")}${card.stage ? `・${esc(card.stage)}` : ""}</div>
             </div>
-            ${compactList ? "" : `
-              <div class="card-art ${hasImg ? "has-image" : ""}">
-                ${hasImg ? `<img src="${esc(card.imageData)}" alt="${esc(card.name)}" />` : ""}
-                ${card.code ? `<span class="art-code">${esc(card.code)}</span>` : ""}
-              </div>
-            `}
-            <h2 class="card-name">${esc(card.name)}</h2>
-            <div class="card-sub">${esc(card.code || "")}　にげる ${esc(card.retreat ?? 0)}　レア: ${esc(rarity)}</div>
             <div class="card-footer">
               <div class="counter">
                 <button type="button" data-delta="-1" data-id="${esc(card.id)}">−</button>
                 <span>${Number(card.count) || 0}</span>
                 <button type="button" data-delta="1" data-id="${esc(card.id)}">+</button>
               </div>
-              <div class="card-actions">
-                <button type="button" class="btn btn--sm" data-detail="${esc(card.id)}">詳細</button>
-                <button type="button" class="btn btn--sm btn--amber" data-edit="${esc(card.id)}">編集</button>
-              </div>
+              <button type="button" class="btn btn--sm btn--amber" data-edit="${esc(card.id)}">編集</button>
             </div>
           </article>
         `;
@@ -989,7 +999,7 @@
     };
     document.getElementById("btnToggleView").onclick = (e) => {
       compactList = !compactList;
-      e.currentTarget.textContent = compactList ? "カード表示" : "リスト表示";
+      e.currentTarget.textContent = compactList ? "画像あり表示" : "画像なし表示";
       renderList();
     };
     document.getElementById("tabList").onclick = () => {
