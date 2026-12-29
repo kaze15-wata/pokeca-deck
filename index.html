@@ -258,12 +258,6 @@
       content: none;
     }
 
-    .art-code {
-      position: absolute; z-index: 3; right: 5px; bottom: 5px; padding: 2px 5px; border-radius: 6px;
-      font-size: 9px; font-weight: 700; color: #f8fafc; max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-      background: rgba(7, 17, 31, 0.84); border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
     .card-name {
       margin: 0; font-size: 12.5px; font-weight: 900; line-height: 1.25;
       display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -709,7 +703,6 @@
               ${compactList ? "" : `
                 <div class="card-art ${hasImg ? "has-image" : ""}">
                   ${hasImg ? `<img src="${esc(card.imageData)}" alt="${esc(card.name)}" />` : ""}
-                  ${card.code ? `<span class="art-code">${esc(card.code)}</span>` : ""}
                 </div>
               `}
               <h2 class="card-name">${esc(card.name)}</h2>
